@@ -7,13 +7,13 @@ from typing import Callable, Mapping, Sequence
 
 from ..charter import PRINCIPLES
 from ..economy import (
-    CooperativeLedger,
+    ProductiveAssociationLedger,
     DelegateProtectionManager,
     DelegateRecord,
-    Member,
-    MembershipStatus,
+    Associate,
+    AssociateStatus,
     PriceIndexSeries,
-    ProfitDistributionReceipt,
+    SurplusDistributionReceipt,
 )
 from ..federation import (
     AuthorityRefusedError,
@@ -21,7 +21,7 @@ from ..federation import (
     ArbitralAward,
     ArbitrationCase,
     ArbitrationPanel,
-    BaseUnit,
+    AutonomousUnit,
     CommunalDefence,
     DefenceCommitment,
     DelegateMandate,
@@ -41,7 +41,7 @@ from ..federation.assembly import Proposal
 from ..federation.refusals import ConsensusError
 from ..knowledge import (
     CompressedSparseRowMatrix,
-    ConsequenceReport,
+    TechnicalAdvisoryReport,
     OpenLearningRegister,
     ProductionScenario,
     assess_production_scenario,
@@ -56,28 +56,28 @@ from ..lottery import (
 from ..i18n.translator import LocalizationCatalog
 
 POPULATION_SIZE: int = 320
-COOPERATIVE_ID: str = "COOP-METAL-PR"
+PRODUCTIVE_ASSOCIATION_ID: str = "ASSOC-METAL-PR"
 
 UNIT_SPECIFICATIONS: tuple[tuple[str, str, UnitKind, str], ...] = (
     ("COM-CURITIBA-BOQUEIRAO", "unit.commune.curitiba_boqueirao", UnitKind.COMMUNE, "CURITIBA-BOQUEIRAO"),
     ("COM-CURITIBA-MATRIZ", "unit.commune.curitiba_matriz", UnitKind.COMMUNE, "CURITIBA-MATRIZ"),
     ("COM-LONDRINA-CENTRO", "unit.commune.londrina_centro", UnitKind.COMMUNE, "LONDRINA-CENTRO"),
     ("COM-SALVADOR-BROTAS", "unit.commune.salvador_brotas", UnitKind.COMMUNE, "SALVADOR-BROTAS"),
-    (COOPERATIVE_ID, "unit.workplace.metal_cooperative", UnitKind.WORKPLACE, "METAL-PR"),
+    (PRODUCTIVE_ASSOCIATION_ID, "unit.productive_association.metal", UnitKind.PRODUCTIVE_ASSOCIATION, "METAL-PR"),
 )
 
 FEDERATION_SPECIFICATIONS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     (
         "FED-REGIONAL-PARANA",
         "federation.regional.parana",
-        ("COM-CURITIBA-BOQUEIRAO", "COM-CURITIBA-MATRIZ", "COM-LONDRINA-CENTRO", COOPERATIVE_ID),
+        ("COM-CURITIBA-BOQUEIRAO", "COM-CURITIBA-MATRIZ", "COM-LONDRINA-CENTRO", PRODUCTIVE_ASSOCIATION_ID),
     ),
     ("FED-NACIONAL", "federation.national", ("FED-REGIONAL-PARANA", "COM-SALVADOR-BROTAS")),
 )
 
 ASSEMBLY_SIZE: int = 6
 VOLUNTEER_MODULUS: int = 3
-COOPERATIVE_MEMBER_COUNT: int = 8
+ASSOCIATE_COUNT: int = 8
 
 SECTOR_KEYS: tuple[str, ...] = (
     "sector.public_education",
@@ -177,9 +177,9 @@ class FederationWorkspace:
     rotation: RotationRegister = field(default_factory=lambda: RotationRegister(cooldown_cycles=1))
     delegation: DelegationBook = field(default_factory=lambda: DelegationBook(RotationRegister(1)))
     defence: CommunalDefence = field(default_factory=CommunalDefence)
-    ledger: CooperativeLedger = field(
-        default_factory=lambda: CooperativeLedger(
-            enterprise_id=COOPERATIVE_ID, name="enterprise.default_name", sector_code="METAL"
+    ledger: ProductiveAssociationLedger = field(
+        default_factory=lambda: ProductiveAssociationLedger(
+            association_id=PRODUCTIVE_ASSOCIATION_ID, name="ASSOC-METAL-PR", sector_code="METAL"
         )
     )
     protection: DelegateProtectionManager | None = None
@@ -190,16 +190,16 @@ class FederationWorkspace:
     awards: list[ArbitralAward] = field(default_factory=list)
     commitments: list[DefenceCommitment] = field(default_factory=list)
     proofs: dict[str, LotteryAuditProof] = field(default_factory=dict)
-    last_receipt: ProfitDistributionReceipt | None = None
-    last_consequence: ConsequenceReport | None = None
+    last_receipt: SurplusDistributionReceipt | None = None
+    last_consequence: TechnicalAdvisoryReport | None = None
 
     @classmethod
     def bootstrap(cls, seed: int = 42) -> FederationWorkspace:
         workspace = cls(seed=seed)
         workspace._generate_population()
         workspace._build_network()
-        workspace._build_cooperative()
-        workspace.protection = DelegateProtectionManager({COOPERATIVE_ID: workspace.ledger})
+        workspace._build_productive_association()
+        workspace.protection = DelegateProtectionManager({PRODUCTIVE_ASSOCIATION_ID: workspace.ledger})
         return workspace
 
     def members_of(self, unit_id: str) -> tuple[Citizen, ...]:
@@ -256,14 +256,14 @@ class FederationWorkspace:
 
     def _build_network(self) -> None:
         for unit_id, name, kind, _ in UNIT_SPECIFICATIONS:
-            if kind is UnitKind.WORKPLACE:
-                members = tuple(citizen.citizen_id for citizen in self.population[:COOPERATIVE_MEMBER_COUNT])
+            if kind is UnitKind.PRODUCTIVE_ASSOCIATION:
+                members = tuple(citizen.citizen_id for citizen in self.population[:ASSOCIATE_COUNT])
             else:
                 members = tuple(citizen.citizen_id for citizen in self.population if citizen.unit_id == unit_id)
             self.unit_members[unit_id] = members
             for volunteer in self.volunteers_of(unit_id):
                 self.defence.enrol(unit_id, volunteer.citizen_id)
-            self.network.register_unit(BaseUnit(unit_id=unit_id, name=name, kind=kind, member_ids=members))
+            self.network.register_unit(AutonomousUnit(unit_id=unit_id, name=name, kind=kind, member_ids=members))
             self.assemblies[unit_id] = Assembly(
                 assembly_id=f"ASSEMBLY|{unit_id}",
                 unit_id=unit_id,
@@ -275,10 +275,10 @@ class FederationWorkspace:
             for adherent_id in adherents:
                 self.network.adhere(adherent_id, federation_id)
 
-    def _build_cooperative(self) -> None:
-        for citizen in self.population[:COOPERATIVE_MEMBER_COUNT]:
+    def _build_productive_association(self) -> None:
+        for citizen in self.population[:ASSOCIATE_COUNT]:
             self.ledger.admit_member(
-                Member(
+                Associate(
                     member_id=citizen.citizen_id,
                     full_name=citizen.full_name,
                     monthly_base_pay=self.incomes_by_citizen[citizen.citizen_id],
@@ -316,7 +316,7 @@ class FederationWorkspace:
         if unit_id == "COM-LONDRINA-CENTRO":
             objection = _stances(members, objectors=[members[1]])
             return ([objection, objection, objection], (amended, amended))
-        if unit_id == COOPERATIVE_ID:
+        if unit_id == PRODUCTIVE_ASSOCIATION_ID:
             return ([_stances(members, reservations=[members[2]])], ())
         if unit_id == "COM-SALVADOR-BROTAS":
             return ([_stances(members, stand_aside=[members[3]])], ())
@@ -341,19 +341,19 @@ class FederationWorkspace:
         self.mandate_issues.append(issue)
         self.record("log.mandate_drawn", unit=unit_id, seats=seats, proof=verify_lottery_proof(
             self.volunteers_of(unit_id), issue.proof))
-        if unit_id == COOPERATIVE_ID:
+        if unit_id == PRODUCTIVE_ASSOCIATION_ID:
             for mandate in issue.mandates:
-                self._suspend_cooperative_member(mandate)
+                self._suspend_associate(mandate)
         return issue
 
-    def _suspend_cooperative_member(self, mandate: DelegateMandate) -> DelegateRecord | None:
+    def _suspend_associate(self, mandate: DelegateMandate) -> DelegateRecord | None:
         if mandate.delegate_id not in self.ledger.members:
             return None
         protection = self._protection()
         record = protection.suspend_for_mandate(
             member_id=mandate.delegate_id,
             mandate_id=mandate.mandate_id,
-            employer_id=COOPERATIVE_ID,
+            employer_id=PRODUCTIVE_ASSOCIATION_ID,
             prior_civilian_monthly_income=self.incomes_by_citizen[mandate.delegate_id],
             entry_price_index=self.price_index.current_index,
             start_date=date(2026, 1, 1),
@@ -447,7 +447,7 @@ class FederationWorkspace:
         self.record("log.defence_committed", helper=helper_unit_id, destination=destination_unit_id, count=len(commitment.defender_ids))
         return commitment
 
-    def analyse_plan(self, scenario_id: str, budget_shares: Sequence[float]) -> ConsequenceReport:
+    def analyse_plan(self, scenario_id: str, budget_shares: Sequence[float]) -> TechnicalAdvisoryReport:
         matrix = CompressedSparseRowMatrix.from_dense(
             [
                 [0.04, 0.02, 0.03, 0.02],
@@ -479,8 +479,8 @@ class FederationWorkspace:
         )
         return report
 
-    def distribute_surplus(self, period_label: str) -> ProfitDistributionReceipt:
-        receipt = self.ledger.distribute_period_profit(
+    def distribute_surplus(self, period_label: str) -> SurplusDistributionReceipt:
+        receipt = self.ledger.distribute_period_surplus(
             period_label=period_label,
             period_total_days=30,
             gross_revenue=Decimal("185000.00"),
@@ -548,9 +548,9 @@ class FederationWorkspace:
             for citizen in self.population
         ]
 
-    def cooperative_members_status(self) -> dict[str, str]:
+    def associate_status(self) -> dict[str, str]:
         return {
-            member.member_id: MembershipStatus(member.status).value for member in self.ledger.members.values()
+            member.member_id: AssociateStatus(member.status).value for member in self.ledger.members.values()
         }
 
     def proposal_for(self, unit_id: str, proposal_id: str) -> Proposal:
@@ -567,7 +567,7 @@ def run_demonstration(seed: int = 42) -> FederationWorkspace:
     workspace = FederationWorkspace.bootstrap(seed)
     workspace.deliberate_agreement("FED-REGIONAL-PARANA", "AGR-2026-01", "Acordo regional de cooperação federada.")
     issue = workspace.draw_delegates("COM-CURITIBA-MATRIZ", seats=2)
-    workspace.draw_delegates(COOPERATIVE_ID, seats=1)
+    workspace.draw_delegates(PRODUCTIVE_ASSOCIATION_ID, seats=1)
     if issue.mandates:
         workspace.recall(issue.mandates[0], "ASSEMBLY|COM-CURITIBA-MATRIZ")
     workspace.close_cycle()

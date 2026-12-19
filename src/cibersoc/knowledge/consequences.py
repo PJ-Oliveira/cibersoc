@@ -19,7 +19,7 @@ class ProductionScenario:
 
 
 @dataclass(frozen=True)
-class ConsequenceReport:
+class TechnicalAdvisoryReport:
     scenario_id: str
     sector_keys: tuple[str, ...]
     gross_output: tuple[float, ...]
@@ -137,7 +137,7 @@ def assess_production_scenario(
     carbon_intensity: Sequence[float],
     carbon_budget_megatons: float,
     scenario: ProductionScenario,
-) -> ConsequenceReport:
+) -> TechnicalAdvisoryReport:
     dimension = technical_matrix.dimension
     if len(sector_keys) != dimension or len(set(sector_keys)) != dimension:
         raise ValueError("sector_keys must contain unique labels matching the technical matrix.")
@@ -175,7 +175,7 @@ def assess_production_scenario(
         for j in range(dimension)
     )
 
-    return ConsequenceReport(
+    return TechnicalAdvisoryReport(
         scenario_id=scenario.scenario_id,
         sector_keys=tuple(sector_keys),
         gross_output=tuple(round(value, 6) for value in gross_output),

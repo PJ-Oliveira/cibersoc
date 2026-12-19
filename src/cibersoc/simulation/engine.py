@@ -56,7 +56,7 @@ INTER_REGIONAL_CORRIDORS: tuple[tuple[str, str], ...] = (
 _EVENT_TEMPLATES: tuple[tuple[str, str, str], ...] = (
     (
         "ECONOMIC",
-        "Inter-regional Cooperative Agreement Adopted",
+        "Inter-regional Productive Association Agreement Adopted",
         "Productive associations in several regions adopt a common supply agreement by consensus, with recorded reservations.",
     ),
     (
@@ -76,13 +76,13 @@ _EVENT_TEMPLATES: tuple[tuple[str, str, str], ...] = (
     ),
     (
         "POLITICAL",
-        "Assembly Amends Federation Agreement",
+        "Assembly Amends FreeFederation Agreement",
         "A federation agreement is returned for amendment after objections and is re-deliberated by the adhering communes.",
     ),
     (
         "CLIMATE",
-        "Solar Energy Cooperative Milestone Reached",
-        "Solar cooperatives in the north-east reach a new generation threshold, altering the energy sector coefficient.",
+        "Solar Energy Productive Association Milestone Reached",
+        "Solar productive associations in the north-east reach a new generation threshold, altering the energy sector coefficient.",
     ),
     (
         "SOCIAL",
@@ -92,7 +92,7 @@ _EVENT_TEMPLATES: tuple[tuple[str, str, str], ...] = (
     (
         "ECONOMIC",
         "Automation Productivity Shock in Industrial Sector",
-        "Introduction of robotics in metalworking cooperatives has altered the direct labour coefficient for industrial inputs.",
+        "Introduction of robotics in metalworking productive associations has altered the direct labour coefficient for industrial inputs.",
     ),
     (
         "POLITICAL",
@@ -111,8 +111,8 @@ _EVENT_TEMPLATES: tuple[tuple[str, str, str], ...] = (
     ),
     (
         "ECONOMIC",
-        "Workers Cooperative Merger Increases 1/N Base",
-        "Two metalworking cooperatives in Paraná unite their rosters, expanding the equal surplus-sharing population.",
+        "Workers Productive Association Merger Increases 1/N Base",
+        "Two metalworking productive associations in Paraná unite their rosters, expanding the equal surplus-sharing population.",
     ),
     (
         "POLITICAL",

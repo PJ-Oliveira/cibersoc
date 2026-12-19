@@ -12,7 +12,7 @@ class UsufructViolationError(RuntimeError):
     pass
 
 
-class MembershipStatus(StrEnum):
+class AssociateStatus(StrEnum):
     ACTIVE = "ACTIVE"
     DELEGATED_SUSPENSION = "DELEGATED_SUSPENSION"
     REINSTATED_PROTECTED = "REINSTATED_PROTECTED"
@@ -43,17 +43,17 @@ COLLECTIVE_USUFRUCT = UsufructRights(use=True, sell=False, buy=False, inherit=Fa
 
 
 @dataclass
-class Member:
+class Associate:
     member_id: str
     full_name: str
     monthly_base_pay: Decimal
     active_days_in_period: int
-    status: MembershipStatus = MembershipStatus.ACTIVE
+    status: AssociateStatus = AssociateStatus.ACTIVE
 
 
 @dataclass(frozen=True)
-class ProfitDistributionReceipt:
-    enterprise_id: str
+class SurplusDistributionReceipt:
+    association_id: str
     period_label: str
     gross_revenue: Decimal
     audited_material_costs: Decimal
@@ -71,9 +71,9 @@ class ProfitDistributionReceipt:
     audit_hash: str
 
 
-def validate_member(member: Member) -> None:
+def validate_associate(member: Associate) -> None:
     if not member.member_id.strip() or not member.full_name.strip():
-        raise ValueError("Member identifier and full name cannot be empty.")
+        raise ValueError("Associate identifier and full name cannot be empty.")
     if not member.monthly_base_pay.is_finite() or member.monthly_base_pay < Decimal("0"):
         raise ValueError(f"Monthly base pay for '{member.member_id}' must be finite and non-negative.")
     if member.active_days_in_period < 0:
@@ -81,12 +81,12 @@ def validate_member(member: Member) -> None:
 
 
 @dataclass
-class CooperativeLedger:
-    enterprise_id: str
+class ProductiveAssociationLedger:
+    association_id: str
     name: str
     sector_code: str
     usufruct: UsufructRights = field(default=COLLECTIVE_USUFRUCT)
-    members: dict[str, Member] = field(default_factory=dict)
+    members: dict[str, Associate] = field(default_factory=dict)
     carry_over_cents: Decimal = field(default=Decimal("0.00"))
 
     def __post_init__(self) -> None:
@@ -94,13 +94,13 @@ class CooperativeLedger:
         if not self.carry_over_cents.is_finite() or self.carry_over_cents < Decimal("0"):
             raise ValueError("Carry-over must be finite and non-negative.")
         for member in self.members.values():
-            validate_member(member)
+            validate_associate(member)
 
-    def admit_member(self, member: Member) -> None:
-        validate_member(member)
+    def admit_member(self, member: Associate) -> None:
+        validate_associate(member)
         self.members[member.member_id] = member
 
-    def distribute_period_profit(
+    def distribute_period_surplus(
         self,
         period_label: str,
         period_total_days: int,
@@ -109,7 +109,7 @@ class CooperativeLedger:
         physical_depreciation_reserve: Decimal,
         macro_social_contribution: Decimal,
         capital_endowment_equalisation_charge: Decimal = Decimal("0.00"),
-    ) -> ProfitDistributionReceipt:
+    ) -> SurplusDistributionReceipt:
         self.usufruct.assert_collective_usufruct()
         if period_total_days <= 0:
             raise ValueError("Period total days must be strictly positive.")
@@ -124,7 +124,7 @@ class CooperativeLedger:
             raise ValueError("Financial ledger entries must be finite and non-negative.")
 
         for member in self.members.values():
-            validate_member(member)
+            validate_associate(member)
             if member.active_days_in_period > period_total_days:
                 raise ValueError(
                     f"Active days for '{member.member_id}' ({member.active_days_in_period}) "
@@ -134,11 +134,11 @@ class CooperativeLedger:
         eligible = [
             member
             for member in sorted(self.members.values(), key=lambda entry: entry.member_id)
-            if member.status in (MembershipStatus.ACTIVE, MembershipStatus.REINSTATED_PROTECTED)
+            if member.status in (AssociateStatus.ACTIVE, AssociateStatus.REINSTATED_PROTECTED)
             and member.active_days_in_period > 0
         ]
         if not eligible:
-            raise ValueError(f"Enterprise '{self.enterprise_id}' has no active members in the period.")
+            raise ValueError(f"Productive association '{self.association_id}' has no active members in the period.")
 
         base_payroll_total = sum(
             (
@@ -235,9 +235,9 @@ class CooperativeLedger:
         payouts: tuple[tuple[str, Decimal], ...],
         residual: Decimal,
         eligible_count: int,
-    ) -> ProfitDistributionReceipt:
-        return ProfitDistributionReceipt(
-            enterprise_id=self.enterprise_id,
+    ) -> SurplusDistributionReceipt:
+        return SurplusDistributionReceipt(
+            association_id=self.association_id,
             period_label=period_label,
             gross_revenue=gross_revenue,
             audited_material_costs=audited_material_costs,
@@ -264,7 +264,7 @@ class CooperativeLedger:
     ) -> str:
         serialised = "|".join(f"{member_id}:{amount}" for member_id, amount in payouts)
         payload = (
-            f"CIBERSOC_SURPLUS_V3|{self.enterprise_id}|{period_label}|"
+            f"CIBERSOC_SURPLUS_V3|{self.association_id}|{period_label}|"
             f"{distributable_profit}|{serialised}|carry={carry_over}|retained=0.00"
         )
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()

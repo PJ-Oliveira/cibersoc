@@ -1,5 +1,5 @@
 from .workspace import (
-    COOPERATIVE_ID,
+    PRODUCTIVE_ASSOCIATION_ID,
     FederationWorkspace,
     LogEntry,
     drive_deliberation,
@@ -8,7 +8,7 @@ from .workspace import (
 )
 
 __all__ = [
-    "COOPERATIVE_ID",
+    "PRODUCTIVE_ASSOCIATION_ID",
     "FederationWorkspace",
     "LogEntry",
     "drive_deliberation",

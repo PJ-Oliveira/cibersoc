@@ -64,7 +64,7 @@ PRINCIPLES: tuple[Principle, ...] = (
         principle_id="P09",
         source="Catecismo Revolucionário, art. I e usufruto coletivo do trabalho",
         refused_failure="executive_hierarchy_in_production",
-        implemented_by=("economy.cooperative",),
+        implemented_by=("economy.productive_association",),
     ),
     Principle(
         principle_id="P10",

@@ -5,7 +5,7 @@ from .arbitration import ArbitralAward, ArbitrationCase, ArbitrationPanel, Panel
 from .assembly import Assembly, Proposal, Resolution, ResolutionState, Scope, Stance
 from .defence import CommunalDefence, DefenceCommitment
 from .mandate import DelegateMandate, DelegationBook, MandateIssue, MandateStatus
-from .network import BaseUnit, Federation, FederationNetwork, UnitKind
+from .network import AutonomousUnit, FreeFederation, FederationNetwork, UnitKind
 from .refusals import AuthorityRefusedError, ConsensusError, VotingRefusedError, refuse_ballot, refuse_command
 
 __all__ = [
@@ -14,13 +14,13 @@ __all__ = [
     "ArbitrationPanel",
     "Assembly",
     "AuthorityRefusedError",
-    "BaseUnit",
+    "AutonomousUnit",
     "CommunalDefence",
     "ConsensusError",
     "DefenceCommitment",
     "DelegateMandate",
     "DelegationBook",
-    "Federation",
+    "FreeFederation",
     "FederationNetwork",
     "MandateIssue",
     "MandateStatus",

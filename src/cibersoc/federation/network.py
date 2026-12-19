@@ -8,11 +8,11 @@ from .refusals import ConsensusError, refuse_command
 
 class UnitKind(StrEnum):
     COMMUNE = "COMMUNE"
-    WORKPLACE = "WORKPLACE"
+    PRODUCTIVE_ASSOCIATION = "PRODUCTIVE_ASSOCIATION"
 
 
 @dataclass(frozen=True)
-class BaseUnit:
+class AutonomousUnit:
     unit_id: str
     name: str
     kind: UnitKind
@@ -20,7 +20,7 @@ class BaseUnit:
 
 
 @dataclass
-class Federation:
+class FreeFederation:
     federation_id: str
     name: str
     adherent_ids: set[str] = field(default_factory=set)
@@ -28,18 +28,18 @@ class Federation:
 
 class FederationNetwork:
     def __init__(self) -> None:
-        self._units: dict[str, BaseUnit] = {}
-        self._federations: dict[str, Federation] = {}
+        self._units: dict[str, AutonomousUnit] = {}
+        self._federations: dict[str, FreeFederation] = {}
 
     @property
-    def units(self) -> tuple[BaseUnit, ...]:
+    def units(self) -> tuple[AutonomousUnit, ...]:
         return tuple(self._units[key] for key in sorted(self._units))
 
     @property
-    def federations(self) -> tuple[Federation, ...]:
+    def federations(self) -> tuple[FreeFederation, ...]:
         return tuple(self._federations[key] for key in sorted(self._federations))
 
-    def register_unit(self, unit: BaseUnit) -> None:
+    def register_unit(self, unit: AutonomousUnit) -> None:
         if unit.unit_id in self._units or unit.unit_id in self._federations:
             raise ConsensusError(f"Identifier '{unit.unit_id}' is already registered.")
         if not unit.member_ids:
@@ -48,19 +48,19 @@ class FederationNetwork:
             raise ConsensusError(f"Base unit '{unit.unit_id}' lists a member twice.")
         self._units[unit.unit_id] = unit
 
-    def register_federation(self, federation_id: str, name: str) -> Federation:
+    def register_federation(self, federation_id: str, name: str) -> FreeFederation:
         if federation_id in self._units or federation_id in self._federations:
             raise ConsensusError(f"Identifier '{federation_id}' is already registered.")
-        federation = Federation(federation_id=federation_id, name=name)
+        federation = FreeFederation(federation_id=federation_id, name=name)
         self._federations[federation_id] = federation
         return federation
 
-    def unit(self, unit_id: str) -> BaseUnit:
+    def unit(self, unit_id: str) -> AutonomousUnit:
         if unit_id not in self._units:
             raise ConsensusError(f"Unknown base unit '{unit_id}'.")
         return self._units[unit_id]
 
-    def federation(self, federation_id: str) -> Federation:
+    def federation(self, federation_id: str) -> FreeFederation:
         if federation_id not in self._federations:
             raise ConsensusError(f"Unknown federation '{federation_id}'.")
         return self._federations[federation_id]

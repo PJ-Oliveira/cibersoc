@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from .cooperative import (
+from .productive_association import (
     COLLECTIVE_USUFRUCT,
-    CooperativeLedger,
-    Member,
-    MembershipStatus,
-    ProfitDistributionReceipt,
+    ProductiveAssociationLedger,
+    Associate,
+    AssociateStatus,
+    SurplusDistributionReceipt,
     UsufructRights,
     UsufructViolationError,
 )
@@ -18,13 +18,13 @@ from .delegate_protection import (
 
 __all__ = [
     "COLLECTIVE_USUFRUCT",
-    "CooperativeLedger",
+    "ProductiveAssociationLedger",
     "DelegateProtectionManager",
     "DelegateRecord",
-    "Member",
-    "MembershipStatus",
+    "Associate",
+    "AssociateStatus",
     "PriceIndexSeries",
-    "ProfitDistributionReceipt",
+    "SurplusDistributionReceipt",
     "StabilityLockError",
     "UsufructRights",
     "UsufructViolationError",

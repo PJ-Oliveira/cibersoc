@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_EVEN
 from typing import Mapping
 
-from .cooperative import CooperativeLedger, MembershipStatus
+from .productive_association import ProductiveAssociationLedger, AssociateStatus
 
 
 class StabilityLockError(RuntimeError):
@@ -63,7 +63,7 @@ class PriceIndexSeries:
 
 
 class DelegateProtectionManager:
-    def __init__(self, ledgers_by_id: Mapping[str, CooperativeLedger]) -> None:
+    def __init__(self, ledgers_by_id: Mapping[str, ProductiveAssociationLedger]) -> None:
         self._ledgers_by_id = ledgers_by_id
         self._records_by_member: dict[str, DelegateRecord] = {}
 
@@ -93,15 +93,15 @@ class DelegateProtectionManager:
         existing = self._records_by_member.get(member_id)
         if existing is not None and existing.reinstated_on is None:
             raise DelegateProtectionConfigurationError(
-                f"Member '{member_id}' is already serving a mandate."
+                f"Associate '{member_id}' is already serving a mandate."
             )
         ledger = self._ledgers_by_id.get(employer_id)
         if ledger is None or member_id not in ledger.members:
-            raise ValueError(f"Member '{member_id}' not found in ledger '{employer_id}'.")
+            raise ValueError(f"Associate '{member_id}' not found in ledger '{employer_id}'.")
 
         member = ledger.members[member_id]
         original_pay = member.monthly_base_pay
-        member.status = MembershipStatus.DELEGATED_SUSPENSION
+        member.status = AssociateStatus.DELEGATED_SUSPENSION
         member.active_days_in_period = 0
         record = DelegateRecord(
             member_id=member_id,
@@ -157,7 +157,7 @@ class DelegateProtectionManager:
         member.monthly_base_pay = (record.original_monthly_base_pay * multiplier).quantize(
             Decimal("0.01"), rounding=ROUND_HALF_EVEN
         )
-        member.status = MembershipStatus.REINSTATED_PROTECTED
+        member.status = AssociateStatus.REINSTATED_PROTECTED
         member.active_days_in_period = period_active_days
         record.reinstated_on = return_date
         record.stability_locked_until = return_date + timedelta(days=stability_days)

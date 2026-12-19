@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from .consequences import (
-    ConsequenceReport,
+    TechnicalAdvisoryReport,
     InfeasibleScenarioError,
     ProductionScenario,
     assess_production_scenario,
@@ -11,7 +11,7 @@ from .sparse import CompressedSparseRowMatrix
 
 __all__ = [
     "CompressedSparseRowMatrix",
-    "ConsequenceReport",
+    "TechnicalAdvisoryReport",
     "InfeasibleScenarioError",
     "LearningRecord",
     "OPEN_MODULES",
