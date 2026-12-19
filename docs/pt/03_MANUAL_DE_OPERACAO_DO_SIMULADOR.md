@@ -53,3 +53,11 @@ A suíte está sendo reescrita para os módulos novos. Até ficar completa, o co
 ## 3.6 Verificação de integridade
 
 `audit_project_integrity` verifica que os arquivos obrigatórios existem e não estão vazios, incluindo os quatro manuais em cada idioma.
+
+## 3.7 Janela desktop
+
+```bash
+uv run cibersoc-ui
+```
+
+A janela abre em en-GB e executa a demonstração na inicialização. Ela precisa de um display; em máquina sem tela, defina `QT_QPA_PLATFORM=offscreen` para renderizá-la sem um.

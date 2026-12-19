@@ -2,7 +2,7 @@
 
 ## 2.1 Estado actual
 
-La ventana de escritorio (`cibersoc-ui`) se está reconstruyendo sobre la capa de aplicación. La ventana anterior estaba ligada al modelo antiguo y fue eliminada. Hasta que exista la nueva ventana, la línea de comandos es la interfaz en funcionamiento.
+La ventana de escritorio (`cibersoc-ui`) muestra la federación después de ejecutar la demostración. El botón **Ejecutar demostración** la vuelve a ejecutar y actualiza todas las pestañas. El selector de idioma cambia toda la ventana entre en-GB, pt y es.
 
 ## 2.2 Sistema visual compartido
 
@@ -13,15 +13,13 @@ Se conservan los módulos que no dependen del dominio:
 - `ui/icon.py`: el emblema y el fondo de pantalla en Full HD, exportados en cada idioma.
 - `ui/markdown_renderer.py`: renderizado de Markdown para los manuales.
 
-## 2.3 Pestañas previstas
+## 2.3 Pestañas
 
-La nueva ventana mostrará el dominio en seis vistas:
-
-1. **Federación**: unidades, su tipo y su adhesión a federaciones.
-2. **Acuerdos**: la decisión de cada unidad sobre una propuesta, y los miembros eximidos tras una objeción.
-3. **Mandatos**: delegados sorteados, su situación y su revocación.
-4. **Asociación productiva**: miembros, la última distribución de excedente y la protección de los delegados.
-5. **Justicia y defensa**: laudos arbitrales y compromisos de defensa comunal.
+1. **Federación**: unidades, su tipo, el número de miembros y las federaciones a las que se adhiere cada una.
+2. **Acuerdos**: la decisión de cada unidad sobre el acuerdo regional, y cuántos miembros quedan eximidos tras una objeción.
+3. **Mandatos**: delegados sorteados, la asamblea que envió a cada uno, su situación y sus ciclos.
+4. **Asociación y consecuencias**: la última distribución de excedente de la asociación productiva, y el informe técnico consultivo sobre un plan.
+5. **Justicia y defensa**: laudos arbitrales, y los compromisos de defensa comunal y de ayuda mutua.
 6. **Carta y registro**: los principios rechazados y el registro cronológico.
 
 ## 2.4 Idioma

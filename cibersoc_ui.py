@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from cibersoc.ui.icon import apply_macos_dock_icon
-from cibersoc.ui.main_window import launch_application
+from cibersoc.ui.window import launch_application
 
 if __name__ == "__main__":
     apply_macos_dock_icon()

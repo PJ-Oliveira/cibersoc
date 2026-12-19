@@ -2,7 +2,7 @@
 
 ## 2.1 Current state
 
-The desktop window (`cibersoc-ui`) is being rebuilt on the application layer. The previous window was tied to the earlier model and has been removed. Until the new window exists, the command line is the working interface.
+The desktop window (`cibersoc-ui`) shows the federation after the demonstration has run. The button **Run demonstration** runs it again and refreshes every tab. The language selector switches the whole window between en-GB, pt and es.
 
 ## 2.2 Shared visual system
 
@@ -13,15 +13,13 @@ The modules that do not depend on the domain are kept:
 - `ui/icon.py`: the emblem and the full-HD wallpaper, exported in each language.
 - `ui/markdown_renderer.py`: Markdown rendering for the manuals.
 
-## 2.3 Planned tabs
+## 2.3 Tabs
 
-The new window will show the domain in six views:
-
-1. **Federation**: units, their kind and their adherence to federations.
-2. **Agreements**: the resolution of each unit on a proposal, and the members exempt after objection.
-3. **Mandates**: delegates drawn by lot, their status and their recall.
-4. **Productive association**: members, the last surplus distribution and the protection of delegates.
-5. **Justice and defence**: arbitral awards and communal defence commitments.
+1. **Federation**: units, their kind, their number of members and the federations each one adheres to.
+2. **Agreements**: the resolution of each unit on the regional agreement, and how many members are exempt after objection.
+3. **Mandates**: delegates drawn by lot, the assembly that sent each one, their status and their cycles.
+4. **Association and consequences**: the last surplus distribution of the productive association, and the advisory technical report on a plan.
+5. **Justice and defence**: arbitral awards, and the communal defence and mutual-aid commitments.
 6. **Charter and log**: the refused principles and the chronological record.
 
 ## 2.4 Language

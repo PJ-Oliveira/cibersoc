@@ -53,3 +53,11 @@ La suite se está reescribiendo para los módulos nuevos. Hasta que esté comple
 ## 3.6 Verificación de integridad
 
 `audit_project_integrity` comprueba que los archivos obligatorios existen y no están vacíos, incluidos los cuatro manuales en cada idioma.
+
+## 3.7 Ventana de escritorio
+
+```bash
+uv run cibersoc-ui
+```
+
+La ventana se abre en en-GB y ejecuta la demostración al iniciar. Necesita una pantalla; en una máquina sin pantalla, defina `QT_QPA_PLATFORM=offscreen` para dibujarla sin una.

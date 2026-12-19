@@ -8,7 +8,7 @@ It is a software model, not a claim about how any real society behaves. It makes
 
 - The CLI (`cibersoc-sim`) runs the full demonstration and prints a trilingual report.
 - The core domain (lottery, federation, charter, economy, knowledge) is implemented and type-checked.
-- The desktop window (`cibersoc-ui`) is being rebuilt on the application layer and does not run yet.
+- The desktop window (`cibersoc-ui`) shows the same demonstration in six tabs, in en-GB, pt or es.
 - The test suite is being rewritten for the new modules; the 100% coverage gate is not met yet.
 - The documentation in `docs/` is being rewritten to match this model.
 
@@ -74,7 +74,7 @@ src/cibersoc/
   lottery/       commit–reveal beacon, DRBG, Merkle proofs, quotas, draws, rotation
   audit.py       clean-code and project-integrity checks
   cli.py         command-line report
-  ui/            theme, icons, Markdown renderer (desktop window in progress)
+  ui/            desktop window, theme, icons, widgets, Markdown renderer
 docs/            manuals in en-GB, pt and es
 ```
 

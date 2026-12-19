@@ -53,3 +53,11 @@ The suite is being rewritten for the new modules. Until it is complete, the comm
 ## 3.6 Integrity check
 
 `audit_project_integrity` checks that the required files exist and are not empty, including the four manuals in each language.
+
+## 3.7 Desktop window
+
+```bash
+uv run cibersoc-ui
+```
+
+The window opens in en-GB and runs the demonstration at start-up. It needs a display; on a headless machine set `QT_QPA_PLATFORM=offscreen` to render it without one.

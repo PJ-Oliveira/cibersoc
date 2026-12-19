@@ -39,7 +39,7 @@ dev = [
 ]
 
 [project.scripts]
-cibersoc-ui = "cibersoc.ui.main_window:launch_application"
+cibersoc-ui = "cibersoc.ui.window:launch_application"
 cibersoc-sim = "cibersoc.cli:run_cli_entrypoint"
 
 [tool.setuptools.packages.find]

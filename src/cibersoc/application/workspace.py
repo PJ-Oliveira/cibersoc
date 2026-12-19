@@ -56,6 +56,8 @@ from ..lottery import (
 from ..i18n.translator import LocalizationCatalog
 
 POPULATION_SIZE: int = 320
+AGREEMENT_PROPOSAL_ID: str = "AGR-2026-01"
+REGIONAL_FEDERATION_ID: str = "FED-REGIONAL-PARANA"
 PRODUCTIVE_ASSOCIATION_ID: str = "ASSOC-METAL-PR"
 
 UNIT_SPECIFICATIONS: tuple[tuple[str, str, UnitKind, str], ...] = (
@@ -191,6 +193,7 @@ class FederationWorkspace:
     commitments: list[DefenceCommitment] = field(default_factory=list)
     proofs: dict[str, LotteryAuditProof] = field(default_factory=dict)
     last_receipt: SurplusDistributionReceipt | None = None
+    agreement_results: dict[str, Resolution | None] = field(default_factory=dict)
     last_consequence: TechnicalAdvisoryReport | None = None
 
     @classmethod
@@ -305,7 +308,8 @@ class FederationWorkspace:
                     exempt=len(resolution.exempt_member_ids),
                 )
         statuses = agreement_status(self.network, self.assemblies, federation_id, proposal_id)
-        return {unit: resolution for unit, resolution in statuses.items()}
+        self.agreement_results = dict(statuses)
+        return dict(statuses)
 
     def _agreement_script(
         self, unit_id: str, members: tuple[str, ...]
@@ -500,7 +504,7 @@ class FederationWorkspace:
     def run_refusal_checks(self) -> None:
         assembly = self.assemblies["COM-CURITIBA-MATRIZ"]
         attempts: tuple[tuple[str, Callable[[], object]], ...] = (
-            ("ballot", lambda: assembly.count_votes("AGR-2026-01")),
+            ("ballot", lambda: assembly.count_votes(AGREEMENT_PROPOSAL_ID)),
             ("command", lambda: self.network.command("FED-NACIONAL", "COM-SALVADOR-BROTAS", "adotar orçamento")),
         )
         for label, attempt in attempts:
@@ -511,7 +515,7 @@ class FederationWorkspace:
 
 def run_demonstration(seed: int = 42) -> FederationWorkspace:
     workspace = FederationWorkspace.bootstrap(seed)
-    workspace.deliberate_agreement("FED-REGIONAL-PARANA", "AGR-2026-01", "Acordo regional de cooperação federada.")
+    workspace.deliberate_agreement(REGIONAL_FEDERATION_ID, AGREEMENT_PROPOSAL_ID, "Acordo regional de cooperação federada.")
     issue = workspace.draw_delegates("COM-CURITIBA-MATRIZ", seats=2)
     workspace.draw_delegates(PRODUCTIVE_ASSOCIATION_ID, seats=1)
     if issue.mandates:
