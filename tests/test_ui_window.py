@@ -104,12 +104,14 @@ class TestFederationWindow:
 
     def test_table_headers_follow_the_locale(self, qtbot: QtBot) -> None:
         window = window_for(qtbot, locale=SupportedLocale.SPANISH)
-        header = window._federation_table.horizontalHeaderItem(0).text()
-        assert header == window._translate("ui.col_unit")
+        header_item = window._federation_table.horizontalHeaderItem(0)
+        assert header_item is not None
+        assert header_item.text() == window._translate("ui.col_unit")
 
 
 class TestLaunch:
     def test_launch_shows_the_window_and_returns_when_the_loop_quits(self, qtbot: QtBot) -> None:
         application = QApplication.instance()
+        assert isinstance(application, QApplication)
         QTimer.singleShot(0, application.quit)
         assert launch_application([]) == 0
