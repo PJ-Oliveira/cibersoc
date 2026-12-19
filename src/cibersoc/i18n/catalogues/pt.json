@@ -29,7 +29,7 @@
   "log.surplus_distributed": "Excedente distribuído: {members} membros, parcela igual {share}",
   "log.unit_resolution": "{unit} decidiu: {state} ({exempt} eximidos)",
   "refusal.ballot": "Recusado: '{operation}'. Votações, apurações, maiorias, referendos e candidaturas não existem nesta federação. As decisões são tomadas por consenso nas assembleias, com as objeções registradas.",
-  "refusal.command": "Recusado: '{actor}' não pode comandar '{directive}'. Nenhuma unidade, cargo ou perito detém autoridade sobre outro; uma federação só pode propor, e cada assembleia decide por si mesma.",
+  "refusal.command": "Recusado: '{actor}' não pode comandar '{directive}' sobre '{unit}'. Nenhuma unidade, cargo ou perito detém autoridade sobre outro; uma federação só pode propor, e cada assembleia decide por si mesma.",
   "ui.association_summary": "Associação produtiva {association}: lucro líquido distribuível {net}; parcela integral igual por membro {share}; retido {retained}; saldo a transportar {carry}; membros elegíveis {members}.",
   "ui.col_assembly": "Enviado por",
   "ui.col_case": "Caso",

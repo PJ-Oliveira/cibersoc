@@ -82,7 +82,7 @@ class FederationNetwork:
 
     def command(self, federation_id: str, unit_id: str, directive: str) -> None:
         self.federation(federation_id)
-        refuse_command(federation_id, f"'{directive}' upon '{unit_id}'")
+        refuse_command(federation_id, unit_id, directive)
 
     def adherents_of(self, federation_id: str) -> tuple[str, ...]:
         return tuple(sorted(self.federation(federation_id).adherent_ids))

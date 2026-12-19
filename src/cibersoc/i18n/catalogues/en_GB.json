@@ -29,7 +29,7 @@
   "log.surplus_distributed": "Surplus distributed: {members} members, equal share {share}",
   "log.unit_resolution": "{unit} resolved: {state} ({exempt} exempt)",
   "refusal.ballot": "Refused: '{operation}'. Ballots, tallies, majorities, referendums and candidacies do not exist in this federation. Decisions are reached by consensus in assemblies, with recorded objections.",
-  "refusal.command": "Refused: '{actor}' cannot command '{directive}'. No unit, office or expert holds authority over another; a federation can only propose, and each assembly decides for itself.",
+  "refusal.command": "Refused: '{actor}' cannot command '{directive}' upon '{unit}'. No unit, office or expert holds authority over another; a federation can only propose, and each assembly decides for itself.",
   "ui.association_summary": "Productive association {association}: distributable net profit {net}; equal full share per member {share}; retained {retained}; carry-over {carry}; eligible members {members}.",
   "ui.col_assembly": "Sent by",
   "ui.col_case": "Case",

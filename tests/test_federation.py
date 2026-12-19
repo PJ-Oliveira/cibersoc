@@ -48,8 +48,9 @@ class TestRefusals:
             refuse_ballot("count_votes(X)")
 
     def test_command_refusal_names_actor_and_directive(self) -> None:
-        with pytest.raises(AuthorityRefusedError, match="FED-1"):
-            refuse_command("FED-1", "adopt budget")
+        with pytest.raises(AuthorityRefusedError, match="adopt budget") as refusal:
+            refuse_command("FED-1", "UNIT-1", "adopt budget")
+        assert refusal.value.parameters == {"actor": "FED-1", "unit": "UNIT-1", "directive": "adopt budget"}
 
 
 class TestAssemblyConstruction:

@@ -28,5 +28,5 @@ def refuse_ballot(operation: str) -> NoReturn:
     raise VotingRefusedError("refusal.ballot", {"operation": operation})
 
 
-def refuse_command(actor_id: str, directive: str) -> NoReturn:
-    raise AuthorityRefusedError("refusal.command", {"actor": actor_id, "directive": directive})
+def refuse_command(actor_id: str, unit_id: str, directive: str) -> NoReturn:
+    raise AuthorityRefusedError("refusal.command", {"actor": actor_id, "unit": unit_id, "directive": directive})
