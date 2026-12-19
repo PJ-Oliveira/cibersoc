@@ -15,7 +15,6 @@ from ..economy import (
     SurplusDistributionReceipt,
 )
 from ..federation import (
-    AuthorityRefusedError,
     Assembly,
     ArbitralAward,
     ArbitrationCase,
@@ -32,12 +31,11 @@ from ..federation import (
     Scope,
     Stance,
     UnitKind,
-    VotingRefusedError,
     agreement_status,
     propose_agreement,
 )
 from ..federation.assembly import Proposal
-from ..federation.refusals import ConsensusError
+from ..federation.refusals import ConsensusError, DomainRefusal
 from ..knowledge import (
     CompressedSparseRowMatrix,
     TechnicalAdvisoryReport,
@@ -485,15 +483,15 @@ class FederationWorkspace:
 
     def run_refusal_checks(self) -> None:
         assembly = self.assemblies["COM-CURITIBA-MATRIZ"]
-        attempts: tuple[tuple[str, Callable[[], object]], ...] = (
-            ("ballot", lambda: assembly.count_votes(AGREEMENT_PROPOSAL_ID)),
-            ("command", lambda: self.network.command("FED-NACIONAL", "COM-SALVADOR-BROTAS", "adotar orçamento")),
+        attempts: tuple[Callable[[], object], ...] = (
+            lambda: assembly.count_votes(AGREEMENT_PROPOSAL_ID),
+            lambda: self.network.command("FED-NACIONAL", "COM-SALVADOR-BROTAS", "adotar orçamento"),
         )
-        for label, attempt in attempts:
+        for attempt in attempts:
             try:
                 attempt()
-            except (VotingRefusedError, AuthorityRefusedError) as refusal:
-                self.record("log.refused", is_refusal=True, kind=label, reason=str(refusal))
+            except DomainRefusal as refusal:
+                self.log.append(LogEntry(refusal.message_key, tuple(refusal.parameters.items()), True))
 
 def run_demonstration(seed: int = 42) -> FederationWorkspace:
     workspace = FederationWorkspace.bootstrap(seed)

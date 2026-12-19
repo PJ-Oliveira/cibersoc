@@ -1,13 +1,22 @@
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import NoReturn
 
 
-class VotingRefusedError(RuntimeError):
+class DomainRefusal(RuntimeError):
+    def __init__(self, message_key: str, parameters: Mapping[str, str]) -> None:
+        self.message_key = message_key
+        self.parameters: dict[str, str] = dict(parameters)
+        details = ", ".join(f"{name}={value}" for name, value in self.parameters.items())
+        super().__init__(f"{message_key}({details})")
+
+
+class VotingRefusedError(DomainRefusal):
     pass
 
 
-class AuthorityRefusedError(RuntimeError):
+class AuthorityRefusedError(DomainRefusal):
     pass
 
 
@@ -16,14 +25,8 @@ class ConsensusError(RuntimeError):
 
 
 def refuse_ballot(operation: str) -> NoReturn:
-    raise VotingRefusedError(
-        f"Refused: '{operation}'. Ballots, tallies, majorities, referendums and candidacies do not exist in "
-        "this federation. Decisions are reached by consensus in assemblies, with recorded objections."
-    )
+    raise VotingRefusedError("refusal.ballot", {"operation": operation})
 
 
 def refuse_command(actor_id: str, directive: str) -> NoReturn:
-    raise AuthorityRefusedError(
-        f"Refused: '{actor_id}' cannot command '{directive}'. No unit, office or expert holds authority over "
-        "another; a federation can only propose, and each assembly decides for itself."
-    )
+    raise AuthorityRefusedError("refusal.command", {"actor": actor_id, "directive": directive})

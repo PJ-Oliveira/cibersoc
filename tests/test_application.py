@@ -77,7 +77,7 @@ class TestBootstrap:
     def test_record_appends_entries_and_marks_refusals(self) -> None:
         workspace = FederationWorkspace()
         workspace.record("log.learning_recorded", citizen="CID-1", module="LOGIC")
-        workspace.record("log.refused", is_refusal=True, kind="ballot", reason="x")
+        workspace.record("refusal.ballot", is_refusal=True, operation="x")
         assert [entry.is_refusal for entry in workspace.log] == [False, True]
 
     def test_log_entry_renders_its_parameters_in_the_locale(self) -> None:
@@ -239,7 +239,8 @@ class TestSurplusLearningAndRefusals:
         workspace.deliberate_agreement(REGIONAL_FEDERATION_ID, AGREEMENT_PROPOSAL_ID, "Acordo.")
         workspace.run_refusal_checks()
         refusals = [entry for entry in workspace.log if entry.is_refusal]
-        assert {dict(entry.parameters)["kind"] for entry in refusals} == {"ballot", "command"}
+        assert {entry.message_key for entry in refusals} == {"refusal.ballot", "refusal.command"}
+        assert all(entry.render(LocalizationCatalog(initial_locale=SupportedLocale.PORTUGUESE)).startswith("Recusado") for entry in refusals)
 
 
 class TestDemonstration:
@@ -264,7 +265,8 @@ class TestDemonstration:
             "log.consequence_report",
             "log.surplus_distributed",
             "log.learning_recorded",
-            "log.refused",
+            "refusal.ballot",
+            "refusal.command",
         ):
             assert required in keys
         assert workspace.last_receipt is not None
