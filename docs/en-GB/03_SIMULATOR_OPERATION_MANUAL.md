@@ -48,7 +48,7 @@ The first command type-checks the package. The second confirms that the source h
 QT_QPA_PLATFORM=offscreen uv run pytest
 ```
 
-The suite is being rewritten for the new modules. Until it is complete, the command fails the coverage gate.
+The suite covers every module with real objects, without mocks. The command passes only when coverage is 100% for lines and branches.
 
 ## 3.6 Integrity check
 

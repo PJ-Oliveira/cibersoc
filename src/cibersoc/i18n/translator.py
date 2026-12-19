@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from collections.abc import Callable
 from enum import StrEnum
 import json
 from pathlib import Path
@@ -34,7 +33,6 @@ class LocalizationCatalog:
 
         self._verify_key_symmetry()
         self._active_locale: SupportedLocale = initial_locale
-        self._listeners: list[Callable[[SupportedLocale], None]] = []
 
     def _verify_key_symmetry(self) -> None:
         reference_keys = set(self._catalogues[SupportedLocale.ENGLISH_UK].keys())
@@ -60,8 +58,6 @@ class LocalizationCatalog:
         if target_locale == self._active_locale:
             return
         self._active_locale = target_locale
-        for callback in list(self._listeners):
-            callback(self._active_locale)
 
     def translate(self, message_key: str, **parameters: object) -> str:
         active_mapping = self._catalogues[self._active_locale]

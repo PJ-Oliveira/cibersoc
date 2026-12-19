@@ -48,7 +48,7 @@ El primer comando verifica los tipos del paquete. El segundo confirma que el có
 QT_QPA_PLATFORM=offscreen uv run pytest
 ```
 
-La suite se está reescribiendo para los módulos nuevos. Hasta que esté completa, el comando falla en la puerta de cobertura.
+La suite cubre todos los módulos con objetos reales, sin mocks. El comando pasa solo cuando la cobertura de líneas y ramas es del 100%.
 
 ## 3.6 Verificación de integridad
 

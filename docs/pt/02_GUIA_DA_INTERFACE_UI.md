@@ -11,7 +11,6 @@ Os módulos que não dependem do domínio são mantidos:
 - `ui/theme.py`: a paleta escura, a folha de estilos e os passos de tamanho de fonte.
 - `ui/widgets.py`: botões e caixas de grupo que encurtam textos longos, e o tamanho adaptativo da janela.
 - `ui/icon.py`: o emblema e o papel de parede em Full HD, exportados em cada idioma.
-- `ui/markdown_renderer.py`: renderização de Markdown para os manuais.
 
 ## 2.3 Abas
 

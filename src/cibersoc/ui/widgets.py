@@ -18,11 +18,9 @@ class ResponsiveLayoutMode(StrEnum):
 
 
 def compute_adaptive_window_size(available_width: int, available_height: int) -> tuple[int, int]:
-    clamped_width = max(640, min(1320, int(available_width * 0.88)))
-    clamped_height = max(480, min(880, int(available_height * 0.88)))
-    return min(clamped_width, max(640, available_width)), min(
-        clamped_height, max(480, available_height)
-    )
+    width = min(available_width, max(640, min(1320, int(available_width * 0.88))))
+    height = min(available_height, max(480, min(880, int(available_height * 0.88))))
+    return width, height
 
 
 def register_bundled_fonts(directory: Path | None = None) -> tuple[int, ...]:

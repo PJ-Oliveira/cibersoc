@@ -9,7 +9,7 @@ It is a software model, not a claim about how any real society behaves. It makes
 - The CLI (`cibersoc-sim`) runs the full demonstration and prints a trilingual report.
 - The core domain (lottery, federation, charter, economy, knowledge) is implemented and type-checked.
 - The desktop window (`cibersoc-ui`) shows the same demonstration in six tabs, in en-GB, pt or es.
-- The test suite is being rewritten for the new modules; the 100% coverage gate is not met yet.
+- The test suite covers every module with real objects and no mocks; the 100% line and branch coverage gate passes.
 - The documentation in `docs/` is being rewritten to match this model.
 
 ## Principles
@@ -59,7 +59,7 @@ uv run pyright src/cibersoc
 uv run python -c "from pathlib import Path; from cibersoc.audit import audit_clean_code_compliance as a; print(a(Path('src/cibersoc')))"
 ```
 
-The second command checks that the source has no comments and no docstrings. The full test suite runs with `QT_QPA_PLATFORM=offscreen uv run pytest` once the tests for the new modules are written.
+The second command checks that the source has no comments and no docstrings. The full test suite runs with `QT_QPA_PLATFORM=offscreen uv run pytest`.
 
 ## Layout
 
@@ -74,7 +74,7 @@ src/cibersoc/
   lottery/       commit–reveal beacon, DRBG, Merkle proofs, quotas, draws, rotation
   audit.py       clean-code and project-integrity checks
   cli.py         command-line report
-  ui/            desktop window, theme, icons, widgets, Markdown renderer
+  ui/            desktop window, theme, icons, widgets
 docs/            manuals in en-GB, pt and es
 ```
 

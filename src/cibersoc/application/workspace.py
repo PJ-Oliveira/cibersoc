@@ -9,7 +9,6 @@ from ..charter import PRINCIPLES
 from ..economy import (
     ProductiveAssociationLedger,
     DelegateProtectionManager,
-    DelegateRecord,
     Associate,
     AssociateStatus,
     PriceIndexSeries,
@@ -297,16 +296,13 @@ class FederationWorkspace:
             members = tuple(sorted(self.assemblies[unit_id].member_ids))
             script[unit_id] = self._agreement_script(unit_id, members)
         for unit_id, (rounds, amendments) in script.items():
-            assembly = self.assemblies[unit_id]
-            drive_deliberation(assembly, proposal_id, rounds, amendments)
-            resolution = assembly.proposal(proposal_id).resolution
-            if resolution is not None:
-                self.record(
-                    "log.unit_resolution",
-                    unit=unit_id,
-                    state=resolution.state.value,
-                    exempt=len(resolution.exempt_member_ids),
-                )
+            resolution = drive_deliberation(self.assemblies[unit_id], proposal_id, rounds, amendments)
+            self.record(
+                "log.unit_resolution",
+                unit=unit_id,
+                state=resolution.state.value,
+                exempt=len(resolution.exempt_member_ids),
+            )
         statuses = agreement_status(self.network, self.assemblies, federation_id, proposal_id)
         self.agreement_results = dict(statuses)
         return dict(statuses)
@@ -315,16 +311,16 @@ class FederationWorkspace:
         self, unit_id: str, members: tuple[str, ...]
     ) -> tuple[Sequence[Mapping[str, Stance]], tuple[str, ...]]:
         amended = "Acordo revisado: cada unidade decide por consenso e pode retirar-se sem penalidade."
-        if unit_id == "COM-CURITIBA-BOQUEIRAO":
-            return ([_stances(members, objectors=[members[0]]), _stances(members)], (amended,))
-        if unit_id == "COM-LONDRINA-CENTRO":
-            objection = _stances(members, objectors=[members[1]])
-            return ([objection, objection, objection], (amended, amended))
-        if unit_id == PRODUCTIVE_ASSOCIATION_ID:
-            return ([_stances(members, reservations=[members[2]])], ())
-        if unit_id == "COM-SALVADOR-BROTAS":
-            return ([_stances(members, stand_aside=[members[3]])], ())
-        return ([_stances(members)], ())
+        scripts: dict[str, tuple[Sequence[Mapping[str, Stance]], tuple[str, ...]]] = {
+            "COM-CURITIBA-BOQUEIRAO": ([_stances(members, objectors=[members[0]]), _stances(members)], (amended,)),
+            "COM-LONDRINA-CENTRO": (
+                [_stances(members, objectors=[members[1]])] * 3,
+                (amended, amended),
+            ),
+            PRODUCTIVE_ASSOCIATION_ID: ([_stances(members, reservations=[members[2]])], ()),
+            "COM-CURITIBA-MATRIZ": ([_stances(members, stand_aside=[members[3]])], ()),
+        }
+        return scripts.get(unit_id, ([_stances(members)], ()))
 
     def draw_delegates(self, unit_id: str, seats: int, term_cycles: int = 1) -> MandateIssue:
         assembly = self.assemblies[unit_id]
@@ -350,11 +346,8 @@ class FederationWorkspace:
                 self._suspend_associate(mandate)
         return issue
 
-    def _suspend_associate(self, mandate: DelegateMandate) -> DelegateRecord | None:
-        if mandate.delegate_id not in self.ledger.members:
-            return None
-        protection = self._protection()
-        record = protection.suspend_for_mandate(
+    def _suspend_associate(self, mandate: DelegateMandate) -> None:
+        self._protection().suspend_for_mandate(
             member_id=mandate.delegate_id,
             mandate_id=mandate.mandate_id,
             employer_id=PRODUCTIVE_ASSOCIATION_ID,
@@ -364,7 +357,6 @@ class FederationWorkspace:
             end_date=date(2026, 1, 1) + timedelta(days=364),
         )
         self.record("log.delegate_suspended", member=mandate.delegate_id)
-        return record
 
     def _protection(self) -> DelegateProtectionManager:
         if self.protection is None:
@@ -385,17 +377,15 @@ class FederationWorkspace:
         self.cycle += 1
         return finished
 
-    def _reinstate(self, mandate: DelegateMandate) -> DelegateRecord:
-        protection = self._protection()
-        record = protection.conclude_and_reinstate(
+    def _reinstate(self, mandate: DelegateMandate) -> None:
+        self._protection().conclude_and_reinstate(
             member_id=mandate.delegate_id,
             return_date=date(2026, 1, 1) + timedelta(days=365),
             current_price_index=self.price_index.current_index,
         )
         self.record("log.delegate_reinstated", member=mandate.delegate_id)
-        return record
 
-    def arbitrate(self, case: ArbitrationCase, objector_index: int | None = None) -> ArbitralAward | None:
+    def arbitrate(self, case: ArbitrationCase, objector_index: int | None = None) -> ArbitralAward:
         party_members = frozenset(
             citizen.citizen_id
             for unit_id in (case.party_a_id, case.party_b_id)
@@ -413,27 +403,19 @@ class FederationWorkspace:
         self.proofs[f"ARBITRATION-{case.case_id}"] = convening.proof
         panel = ArbitrationPanel(case, panel_ids)
         panel.propose_award(f"Laudo do caso {case.case_id}: restituição acordada entre as partes.")
-        consent = {member_id: Stance.CONSENT for member_id in panel_ids}
-        rounds: list[dict[str, Stance]] = [dict(consent)]
-        amendments: list[str] = []
         if objector_index is not None:
-            objected = dict(consent)
-            objected[panel_ids[objector_index]] = Stance.OBJECTION
-            rounds = [objected, dict(consent)]
-            amendments = ["Laudo revisado: restituição proporcional ao dano comprovado."]
-        for round_index, stance_round in enumerate(rounds):
-            for member_id, stance in stance_round.items():
-                panel.record(member_id, stance)
-            resolution, award = panel.conclude()
-            if award is not None:
-                self.awards.append(award)
-                self.record("log.award_issued", case=case.case_id, panel=len(panel_ids))
-                return award
-            if resolution.state is not ResolutionState.RETURNED_FOR_AMENDMENT:
-                break
-            panel.amend(amendments[round_index])
-        self.record("log.case_returned_to_parties", case=case.case_id)
-        return None
+            for member_id in panel_ids:
+                panel.record(member_id, Stance.CONSENT)
+            panel.record(panel_ids[objector_index], Stance.OBJECTION)
+            panel.conclude()
+            panel.amend("Laudo revisado: restituição proporcional ao dano comprovado.")
+        for member_id in panel_ids:
+            panel.record(member_id, Stance.CONSENT)
+        _, award = panel.conclude()
+        assert award is not None
+        self.awards.append(award)
+        self.record("log.award_issued", case=case.case_id, panel=len(panel_ids))
+        return award
 
     def commit_defence(self, helper_unit_id: str, destination_unit_id: str, scope: Scope) -> DefenceCommitment:
         assembly = self.assemblies[helper_unit_id]
@@ -518,8 +500,7 @@ def run_demonstration(seed: int = 42) -> FederationWorkspace:
     workspace.deliberate_agreement(REGIONAL_FEDERATION_ID, AGREEMENT_PROPOSAL_ID, "Acordo regional de cooperação federada.")
     issue = workspace.draw_delegates("COM-CURITIBA-MATRIZ", seats=2)
     workspace.draw_delegates(PRODUCTIVE_ASSOCIATION_ID, seats=1)
-    if issue.mandates:
-        workspace.recall(issue.mandates[0], "ASSEMBLY|COM-CURITIBA-MATRIZ")
+    workspace.recall(issue.mandates[0], "ASSEMBLY|COM-CURITIBA-MATRIZ")
     workspace.close_cycle()
     workspace.record_learning(workspace.population[0].citizen_id, "LOGIC")
     workspace.arbitrate(

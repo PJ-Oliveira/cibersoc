@@ -11,7 +11,6 @@ The modules that do not depend on the domain are kept:
 - `ui/theme.py`: the dark palette, the stylesheet and the font-size steps.
 - `ui/widgets.py`: buttons and group boxes that elide long text, and the adaptive window size.
 - `ui/icon.py`: the emblem and the full-HD wallpaper, exported in each language.
-- `ui/markdown_renderer.py`: Markdown rendering for the manuals.
 
 ## 2.3 Tabs
 

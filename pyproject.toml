@@ -48,11 +48,11 @@ where = ["src"]
 [tool.setuptools.package-data]
 "cibersoc" = ["py.typed"]
 "cibersoc.i18n" = ["catalogues/*.json"]
-"cibersoc.ui" = ["assets/fonts/*", "assets/js/*", "assets/js/controls/*"]
+"cibersoc.ui" = ["assets/fonts/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "tests"]
 addopts = "--cov=src/cibersoc --cov-branch --cov-report=term-missing --cov-fail-under=100"
 
 [tool.coverage.run]

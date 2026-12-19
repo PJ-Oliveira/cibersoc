@@ -18,7 +18,6 @@
   "cli.section_log": "Chronological log",
   "log.agreement_opened": "Agreement opened in {federation} across {units} units",
   "log.award_issued": "Award issued in case {case} by a panel of {panel}",
-  "log.case_returned_to_parties": "Case {case} returned to the parties; no award without full panel consensus",
   "log.consequence_report": "Scenario {scenario}: capacity feasible {capacity}; carbon within budget {carbon}",
   "log.defence_committed": "{helper} committed {count} volunteer defender(s) to {destination}",
   "log.delegate_reinstated": "{member} reinstated with prior income indexed",

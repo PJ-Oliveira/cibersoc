@@ -71,7 +71,7 @@ class FederationNetwork:
             raise ConsensusError(f"Unknown adherent '{adherent_id}'.")
         if adherent_id == federation_id:
             raise ConsensusError("A federation cannot adhere to itself.")
-        if self._reaches(federation_id, adherent_id):
+        if self._reaches(adherent_id, federation_id):
             raise ConsensusError(
                 f"Adhesion of '{adherent_id}' to '{federation_id}' would close a loop of federation."
             )
