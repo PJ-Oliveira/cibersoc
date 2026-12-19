@@ -6,6 +6,7 @@ import io
 from pathlib import Path
 import tokenize
 
+from .charter import PRINCIPLES
 from .i18n.translator import LocalizationCatalog
 
 _EXCLUDED_DIRECTORY_NAMES: frozenset[str] = frozenset(
@@ -64,9 +65,8 @@ _REQUIRED_RELATIVE_PATHS: tuple[str, ...] = (
 
 @dataclass(frozen=True)
 class ArchitecturalCharter:
-    system_heading: str
-    foundational_references: tuple[str, ...]
-    structural_axioms: tuple[tuple[str, str], ...]
+    principles: tuple[tuple[str, str], ...]
+    implementation_references: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -86,20 +86,18 @@ class ProjectIntegrityReport:
 
 
 def build_localized_architectural_charter(translator: LocalizationCatalog) -> ArchitecturalCharter:
-    axioms = tuple(
+    principles = tuple(
         (
-            translator.translate(f"charter.axiom_{index}_title"),
-            translator.translate(f"charter.axiom_{index}_body"),
+            principle.principle_id,
+            translator.translate(f"charter.refused.{principle.refused_failure}"),
         )
-        for index in range(1, 8)
+        for principle in PRINCIPLES
     )
     return ArchitecturalCharter(
-        system_heading=translator.translate("charter.system_heading"),
-        foundational_references=(
-            translator.translate("charter.reference_1"),
-            translator.translate("charter.reference_2"),
+        principles=principles,
+        implementation_references=tuple(
+            f"{principle.principle_id}: {', '.join(principle.implemented_by)}" for principle in PRINCIPLES
         ),
-        structural_axioms=axioms,
     )
 
 
