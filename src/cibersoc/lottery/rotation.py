@@ -15,14 +15,6 @@ class RotationRegister:
         self._locked_until_cycle: dict[str, int] = {}
         self._serving_ids: set[str] = set()
 
-    @property
-    def serving_ids(self) -> frozenset[str]:
-        return frozenset(self._serving_ids)
-
-    @property
-    def cooldown_registry(self) -> dict[str, int]:
-        return dict(self._locked_until_cycle)
-
     def begin_service(self, citizen_ids: Sequence[str]) -> None:
         self._serving_ids.update(citizen_ids)
 

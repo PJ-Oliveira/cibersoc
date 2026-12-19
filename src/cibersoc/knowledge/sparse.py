@@ -53,10 +53,6 @@ class CompressedSparseRowMatrix:
             row_pointers.append(len(values))
         return cls(dimension, values, column_indices, row_pointers)
 
-    @property
-    def non_zero_count(self) -> int:
-        return len(self.values)
-
     def multiply_column_vector(self, column_vector: Sequence[float]) -> list[float]:
         if len(column_vector) != self.dimension:
             raise ValueError("Column vector dimension does not match CSR matrix.")

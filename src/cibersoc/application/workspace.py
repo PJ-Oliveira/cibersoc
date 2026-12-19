@@ -509,60 +509,6 @@ class FederationWorkspace:
             except (VotingRefusedError, AuthorityRefusedError) as refusal:
                 self.record("log.refused", is_refusal=True, kind=label, reason=str(refusal))
 
-    def principle_count(self) -> int:
-        return len(PRINCIPLES)
-
-    def export_federation_payload(self) -> dict[str, object]:
-        return {
-            "units": [
-                {"unit_id": unit.unit_id, "kind": unit.kind.value, "members": len(unit.member_ids)}
-                for unit in self.network.units
-            ],
-            "federations": [
-                {
-                    "federation_id": federation.federation_id,
-                    "adherents": sorted(federation.adherent_ids),
-                }
-                for federation in self.network.federations
-            ],
-            "mandates": [
-                {
-                    "mandate_id": mandate.mandate_id,
-                    "delegate_id": mandate.delegate_id,
-                    "assembly_id": mandate.assembly_id,
-                    "status": mandate.status.value,
-                }
-                for mandate in self.delegation.mandates
-            ],
-        }
-
-    def export_population_payload(self) -> list[dict[str, object]]:
-        return [
-            {
-                "citizen_id": citizen.citizen_id,
-                "full_name": citizen.full_name,
-                "unit_id": citizen.unit_id,
-                "stratum_key": citizen.stratum_key,
-                "prior_monthly_income": str(self.incomes_by_citizen[citizen.citizen_id]),
-            }
-            for citizen in self.population
-        ]
-
-    def associate_status(self) -> dict[str, str]:
-        return {
-            member.member_id: AssociateStatus(member.status).value for member in self.ledger.members.values()
-        }
-
-    def proposal_for(self, unit_id: str, proposal_id: str) -> Proposal:
-        return self.assemblies[unit_id].proposal(proposal_id)
-
-    def mandate_status_counts(self) -> dict[str, int]:
-        counts: dict[str, int] = {}
-        for mandate in self.delegation.mandates:
-            counts[mandate.status.value] = counts.get(mandate.status.value, 0) + 1
-        return counts
-
-
 def run_demonstration(seed: int = 42) -> FederationWorkspace:
     workspace = FederationWorkspace.bootstrap(seed)
     workspace.deliberate_agreement("FED-REGIONAL-PARANA", "AGR-2026-01", "Acordo regional de cooperação federada.")

@@ -53,9 +53,6 @@ class DelegationBook:
     def mandates(self) -> tuple[DelegateMandate, ...]:
         return tuple(self._mandates[key] for key in sorted(self._mandates))
 
-    def mandates_of(self, assembly_id: str) -> tuple[DelegateMandate, ...]:
-        return tuple(mandate for mandate in self.mandates if mandate.assembly_id == assembly_id)
-
     def issue_from_resolution(
         self,
         resolution: Resolution,

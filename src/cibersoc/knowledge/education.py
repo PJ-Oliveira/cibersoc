@@ -35,9 +35,3 @@ class OpenLearningRegister:
         entry = LearningRecord(citizen_id=citizen_id, module=module, recorded_on=recorded_on)
         self._records.append(entry)
         return entry
-
-    def modules_of(self, citizen_id: str) -> tuple[str, ...]:
-        return tuple(sorted({entry.module for entry in self._records if entry.citizen_id == citizen_id}))
-
-    def learners_of(self, module: str) -> tuple[str, ...]:
-        return tuple(sorted({entry.citizen_id for entry in self._records if entry.module == module}))

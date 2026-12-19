@@ -63,9 +63,6 @@ class LocalizationCatalog:
         for callback in list(self._listeners):
             callback(self._active_locale)
 
-    def register_locale_listener(self, callback: Callable[[SupportedLocale], None]) -> None:
-        self._listeners.append(callback)
-
     def translate(self, message_key: str, **parameters: object) -> str:
         active_mapping = self._catalogues[self._active_locale]
         if message_key not in active_mapping:

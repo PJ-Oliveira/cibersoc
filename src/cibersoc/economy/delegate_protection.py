@@ -40,15 +40,10 @@ class PriceIndexSeries:
         if not base_index.is_finite() or base_index <= Decimal("0"):
             raise ValueError("Base price index must be finite and strictly positive.")
         self._current_index = base_index
-        self._history: list[tuple[str, Decimal, Decimal]] = [("BASE", Decimal("0.0000"), base_index)]
 
     @property
     def current_index(self) -> Decimal:
         return self._current_index
-
-    @property
-    def history(self) -> tuple[tuple[str, Decimal, Decimal], ...]:
-        return tuple(self._history)
 
     def apply_monthly_inflation(self, month_label: str, monthly_rate: Decimal) -> Decimal:
         if not month_label.strip():
@@ -58,7 +53,6 @@ class PriceIndexSeries:
         self._current_index = (self._current_index * (Decimal("1") + monthly_rate)).quantize(
             Decimal("0.000001"), rounding=ROUND_HALF_EVEN
         )
-        self._history.append((month_label, monthly_rate, self._current_index))
         return self._current_index
 
 

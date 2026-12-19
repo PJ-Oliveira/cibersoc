@@ -178,10 +178,6 @@ class Assembly:
         proposal.amendment_round += 1
         return proposal
 
-    def stances_snapshot(self, proposal_id: str) -> Mapping[str, Stance]:
-        return dict(self.proposal(proposal_id).stances)
-
-
 def _digest_resolution(
     proposal_id: str,
     assembly_id: str,

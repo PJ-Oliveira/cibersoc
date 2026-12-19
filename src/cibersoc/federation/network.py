@@ -87,15 +87,6 @@ class FederationNetwork:
     def adherents_of(self, federation_id: str) -> tuple[str, ...]:
         return tuple(sorted(self.federation(federation_id).adherent_ids))
 
-    def federations_of(self, adherent_id: str) -> tuple[str, ...]:
-        return tuple(
-            sorted(
-                federation.federation_id
-                for federation in self._federations.values()
-                if adherent_id in federation.adherent_ids
-            )
-        )
-
     def _reaches(self, source_id: str, target_id: str) -> bool:
         pending = [source_id]
         visited: set[str] = set()
