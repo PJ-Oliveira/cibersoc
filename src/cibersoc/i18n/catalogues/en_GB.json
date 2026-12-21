@@ -11,7 +11,7 @@
   "charter.refused.technical_class": "Technical class: no knowledge grants rank, office or permanent command; competence is entrusted to one task and can be recalled.",
   "charter.refused.top_down_command": "Top-down command: directives do not descend by order; they rise only as proposals.",
   "charter.refused.voting": "Voting: no ballots, tallies, majorities or referendums.",
-  "cli.assumption_notice": "Regime and consequence figures are hypotheses, not measured outcomes.",
+  "cli.assumption_notice": "Consequence figures are illustrative inputs, not measured outcomes.",
   "cli.banner_title": "CIBERSOC — federation by consensus, lot and refusal of the vote",
   "cli.charter_line": "  {principle}: {refused}",
   "cli.section_charter": "Principles refused and where they are applied",

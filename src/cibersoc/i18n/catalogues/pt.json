@@ -11,7 +11,7 @@
   "charter.refused.technical_class": "Classe técnica: nenhum saber concede posto, cargo ou comando permanente; a competência é confiada a uma tarefa e pode ser revogada.",
   "charter.refused.top_down_command": "Comando de cima para baixo: diretrizes não descem por ordem; sobem apenas como propostas.",
   "charter.refused.voting": "Voto: nenhuma cédula, contagem, maioria ou referendo.",
-  "cli.assumption_notice": "Os números de regime e de consequência são hipóteses, não resultados medidos.",
+  "cli.assumption_notice": "Os números de consequência são dados ilustrativos, não resultados medidos.",
   "cli.banner_title": "CIBERSOC — federação por consenso, sorteio e recusa do voto",
   "cli.charter_line": "  {principle}: {refused}",
   "cli.section_charter": "Princípios recusados e onde são aplicados",
