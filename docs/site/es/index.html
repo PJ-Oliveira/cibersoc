@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CIBERSOC — un modelo de organización federada por consentimiento</title>
+<style>
+body { font-family: Georgia, serif; background: #16110E; color: #F4EAD8; margin: 0; line-height: 1.6; }
+main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { font-size: 1.9rem; color: #C89B6D; margin-bottom: 0.2rem; }
+h2 { font-size: 1.25rem; color: #DFB589; margin-top: 2.2rem; }
+nav a { color: #C89B6D; margin-right: 1rem; }
+code { background: #241C17; padding: 0.1rem 0.35rem; border-radius: 4px; }
+pre { background: #241C17; padding: 0.9rem; border-radius: 6px; overflow-x: auto; }
+li { margin-bottom: 0.4rem; }
+.note { border-left: 3px solid #C26653; padding-left: 0.9rem; color: #D7C5B0; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../index.html">Idiomas</a><a href="../en-GB/index.html">English</a><a href="../pt/index.html">Português</a></nav>
+
+<h1>CIBERSOC</h1>
+<p><em>Un modelo de organización federada por consentimiento.</em></p>
+
+<h2>Qué es</h2>
+<p>CIBERSOC es un modelo de software de una sociedad organizada sin autoridad de una persona sobre otra, sin votación y sin Estado. Convierte un conjunto de principios en código que puede ejecutarse y probarse. Su base es el Catecismo Revolucionario y las cartas reunidas en <em>Selected Works of Mikhail Bakunin: Technical Authority and Federalized Organization</em>.</p>
+
+<h2>Principios que rechaza</h2>
+<ul>
+<li>Autoridad de unos sobre otros, y mando de arriba abajo.</li>
+<li>Adhesión obligatoria a una unidad o federación, y asociación obligatoria.</li>
+<li>Votación: ni papeletas, ni recuentos, ni mayorías, ni referendos.</li>
+<li>Representación sin mandato, y privilegio del cargo.</li>
+<li>Autoridad técnica que ordena: la competencia informa y nunca manda.</li>
+<li>Ejércitos permanentes, policía, judicatura coercitiva y jerarquía ejecutiva en la producción.</li>
+</ul>
+
+<h2>Cómo funciona</h2>
+<ul>
+<li><strong>Las asambleas deciden por consentimiento.</strong> Cada miembro puede consentir, reservarse, abstenerse u objetar. Una objeción devuelve la propuesta para enmienda; no hay votación.</li>
+<li><strong>Los delegados se sortean.</strong> Son instruidos por la asamblea que los envía, vinculados a sus instrucciones, revocables por ella, y sirven por un plazo limitado.</li>
+<li><strong>Las federaciones proponen y no ordenan.</strong> Una unidad puede salir en cualquier momento, y una federación no puede dirigir la asamblea de uno de sus miembros.</li>
+<li><strong>La producción se disfruta en común.</strong> La asociación productiva paga salarios base, y el excedente se reparte en partes iguales y completas por día-miembro, trasladando el resto al período siguiente.</li>
+<li><strong>El delegado no pierde ingresos.</strong> Un delegado de la asociación productiva recibe su ingreso anterior, reajustado por precios, sin premio.</li>
+<li><strong>Los litigios se resuelven por consentimiento.</strong> Las partes deben consentir antes del arbitraje, y el panel se sortea.</li>
+<li><strong>La defensa es voluntaria.</strong> Nadie está obligado a defender, y la ayuda mutua entre unidades se acuerda por consentimiento.</li>
+<li><strong>El análisis es consultivo.</strong> El informe de consecuencias de un plan de producción informa a las asambleas y no ordena nada.</li>
+</ul>
+
+<h2>Qué no es</h2>
+<p class="note">CIBERSOC no predice cómo se comportaría ninguna sociedad real, y no mide resultados. Sus cifras provienen de datos fijos de ejemplo, y sus resultados muestran que las reglas son coherentes entre sí, no que funcionen en la práctica. El texto de origen también contiene tensiones, por ejemplo entre “delegados” y “elegidos”; la documentación lo declara abiertamente.</p>
+
+<h2>Pruébelo</h2>
+<pre>uv sync
+uv run cibersoc-ui
+uv run cibersoc-sim --locale es
+QT_QPA_PLATFORM=offscreen uv run pytest
