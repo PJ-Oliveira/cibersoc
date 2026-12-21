@@ -9,9 +9,9 @@ O modelo segue *Selected Works of Mikhail Bakunin: Technical Authority and Feder
 - *Catecismo Revolucionário*, com os artigos sobre a comuna, a federação, a associação produtiva, a secessão e a educação.
 - *Estatismo e Anarquia*, sobre o especialista técnico, o engenheiro do Estado e a classe do comando.
 
-## 1.2 Competência legítima e autoridade recusada
+## 1.2 Competência: o direito de ser ouvido, não de comandar
 
-O texto não recusa o saber de um ofício ou de uma profissão. O sapateiro é guia legítimo para as botas, e o engenheiro para um canal ou uma estrada de ferro. As pessoas podem consultá-los livremente dentro de seu campo. O que o texto recusa é que esse saber se torne autoridade sobre outros. O modelo, portanto, admite a competência e recusa:
+O texto não recusa o saber de um ofício ou de uma profissão. O sapateiro é ouvido sobre as botas, e o engenheiro sobre um canal ou uma estrada de ferro. O modelo entende que o engenheiro de pontes tem mais direito a ser ouvido sobre a ponte do que um político eleito que não tem essa competência. A competência dá o direito de ser ouvido; nunca dá o direito de comandar. O modelo, portanto, admite a competência e recusa:
 
 - a competência que se impõe a pessoas fora de sua tarefa;
 - a autoridade puramente hierárquica, o cargo que comanda;
@@ -44,7 +44,7 @@ A comuna é a unidade básica. As comunas aderem a uma federação livre e podem
 
 ## 1.6 Conhecimento técnico
 
-O conhecimento informa as decisões e não as governa. Ele não ganha comando sobre ninguém. Uma direção técnica existe apenas dentro de uma tarefa, é dirigida somente aos participantes e termina quando a assembleia a revoga ou quando o prazo se esgota. O modelo produz um relatório técnico consultivo, marcado como consultivo e não vinculante. A aprendizagem é aberta: nenhum exame ou certificado é condição para participar.
+O conhecimento informa as decisões e não as governa. Ele não ganha comando sobre ninguém. Um parecer técnico existe apenas dentro de uma tarefa, é ouvido somente pelos participantes, não obriga ninguém, e termina quando a assembleia o revoga ou quando o prazo se esgota. O modelo produz um relatório técnico consultivo, marcado como consultivo e não vinculante. A aprendizagem é aberta: nenhum exame ou certificado é condição para participar.
 
 ## 1.7 Produção e excedente
 

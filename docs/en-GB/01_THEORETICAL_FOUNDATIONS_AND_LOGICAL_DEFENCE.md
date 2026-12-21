@@ -9,9 +9,9 @@ The model follows *Selected Works of Mikhail Bakunin: Technical Authority and Fe
 - *Revolutionary Catechism*, with its articles on the commune, the federation, the productive association, secession and education.
 - *Statism and Anarchy*, on the technical specialist, the state engineer and the class of command.
 
-## 1.2 Legitimate competence and refused authority
+## 1.2 Competence: the right to be heard, not to command
 
-The text does not refuse the knowledge of a trade or a profession. The shoemaker is a legitimate guide for boots, and the engineer for a canal or a railway. People may consult them freely within their field. What the text refuses is that such knowledge becomes authority over others. The model therefore admits competence and refuses:
+The text does not refuse the knowledge of a trade or a profession. The shoemaker is heard on boots, and the engineer on a canal or a railway. The model holds that the engineer of a bridge has more right to be heard on the bridge than an elected politician who lacks that competence. Competence gives the right to be heard; it never gives the right to command. The model therefore admits competence and refuses:
 
 - competence that imposes itself on people outside its task;
 - purely hierarchical authority, the office that commands;
@@ -44,7 +44,7 @@ The commune is the basic unit. Communes adhere to a free federation and can leav
 
 ## 1.6 Technical knowledge
 
-Knowledge informs decisions and does not govern them. It gains command over no one. A technical direction exists only inside a task, is addressed only to its participants, and ends when the assembly recalls it or the term expires. The model produces a technical advisory report, labelled advisory and not binding. Learning is open: no examination or certificate is a condition for taking part.
+Knowledge informs decisions and does not govern them. It gains command over no one. A technical opinion exists only inside a task, is heard only by its participants, binds no one, and ends when the assembly recalls it or the term expires. The model produces a technical advisory report, labelled advisory and not binding. Learning is open: no examination or certificate is a condition for taking part.
 
 ## 1.7 Production and surplus
 

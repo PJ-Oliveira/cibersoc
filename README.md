@@ -32,11 +32,11 @@ Purely hierarchical office, the state, and the representative body that stands i
 
 ## What the model admits
 
-Competence is not refused. A shoemaker is a legitimate guide for boots, and an engineer for a canal or a railway. People may consult them freely within their field. The model admits competence on these terms:
+Competence is not refused. The shoemaker is heard on boots, and the engineer on a canal or a railway. The engineer of a bridge has more right to be heard on the bridge than an elected politician who lacks that competence. Competence gives the right to be heard; it never gives the right to command. The model admits competence on these terms:
 
 - it is entrusted by an assembly that consents in full, without exemptions;
 - it covers one task and one limited term;
-- its directives reach only the participants of that task;
+- its opinions are heard only by the participants of that task, and bind no one;
 - it can be recalled by the assembly that entrusted it;
 - the assembly keeps the right of critique and control over every technical act.
 

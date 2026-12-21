@@ -29,11 +29,11 @@ class CompetenceMandate:
 
 
 @dataclass(frozen=True)
-class TechnicalDirective:
+class TechnicalOpinion:
     mandate_id: str
     expert_id: str
     task_id: str
-    directive: str
+    opinion: str
     addressed_to: tuple[str, ...]
 
 
@@ -76,7 +76,7 @@ class CompetenceBook:
             raise ConsensusError("A competence mandate must name the participants of its task.")
         for existing in self._mandates.values():
             if existing.task_id == task_id and existing.status is CompetenceStatus.ACTIVE:
-                raise ConsensusError(f"Task '{task_id}' already has an active technical direction.")
+                raise ConsensusError(f"Task '{task_id}' already has an active technical opinion.")
         mandate = CompetenceMandate(
             mandate_id=f"{resolution.resolution_hash[:12]}-{task_id}",
             expert_id=expert_id,
@@ -92,7 +92,7 @@ class CompetenceBook:
         self._mandates[mandate.mandate_id] = mandate
         return mandate
 
-    def direct(self, mandate_id: str, directive: str, addressed_to: tuple[str, ...]) -> TechnicalDirective:
+    def give_opinion(self, mandate_id: str, opinion: str, addressed_to: tuple[str, ...]) -> TechnicalOpinion:
         mandate = self._require_active(mandate_id)
         outside = tuple(member for member in addressed_to if member not in mandate.participant_ids)
         if outside:
@@ -100,11 +100,11 @@ class CompetenceBook:
                 "refusal.competence_overreach",
                 {"expert": mandate.expert_id, "task": mandate.task_id, "outside": ", ".join(outside)},
             )
-        return TechnicalDirective(
+        return TechnicalOpinion(
             mandate_id=mandate.mandate_id,
             expert_id=mandate.expert_id,
             task_id=mandate.task_id,
-            directive=directive,
+            opinion=opinion,
             addressed_to=tuple(addressed_to),
         )
 
