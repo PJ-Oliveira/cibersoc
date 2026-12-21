@@ -9,15 +9,16 @@ O modelo segue *Selected Works of Mikhail Bakunin: Technical Authority and Feder
 - *Catecismo Revolucionário*, com os artigos sobre a comuna, a federação, a associação produtiva, a secessão e a educação.
 - *Estatismo e Anarquia*, sobre o especialista técnico, o engenheiro do Estado e a classe do comando.
 
-## 1.2 As autoridades recusadas
+## 1.2 Competência legítima e autoridade recusada
 
-O texto recusa toda autoridade que uma pessoa exerce sobre outra. Ele nomeia as formas:
+O texto não recusa o saber de um ofício ou de uma profissão. O sapateiro é guia legítimo para as botas, e o engenheiro para um canal ou uma estrada de ferro. As pessoas podem consultá-los livremente dentro de seu campo. O que o texto recusa é que esse saber se torne autoridade sobre outros. O modelo, portanto, admite a competência e recusa:
 
-- a autoridade que se apoia na competência de um ofício (o sapateiro) ou de uma profissão (o engenheiro);
+- a competência que se impõe a pessoas fora de sua tarefa;
 - a autoridade puramente hierárquica, o cargo que comanda;
-- o Estado, e o corpo representativo que se põe no lugar do povo.
+- o Estado, e o corpo representativo que se põe no lugar do povo;
+- a classe técnica privilegiada, uma hierarquia de peritos que comanda os demais.
 
-Cada forma é um princípio do modelo (ver `src/cibersoc/charter/principles.py`).
+A competência só é confiada por uma assembleia que consente por completo, para uma tarefa, por prazo limitado, e pode ser revogada. A assembleia conserva o direito de crítica e de controle sobre cada ato técnico. Cada forma é um princípio do modelo (ver `src/cibersoc/charter/principles.py`).
 
 ## 1.3 Voto
 
@@ -33,7 +34,7 @@ A comuna é a unidade básica. As comunas aderem a uma federação livre e podem
 
 ## 1.6 Conhecimento técnico
 
-O conhecimento é uma especialização que informa as decisões e nunca governa. O modelo produz um relatório técnico consultivo, marcado como consultivo e não vinculante. A aprendizagem é aberta: nenhum exame ou certificado é condição para participar.
+O conhecimento informa as decisões e não as governa. Ele não ganha comando sobre ninguém. Uma direção técnica existe apenas dentro de uma tarefa, é dirigida somente aos participantes e termina quando a assembleia a revoga ou quando o prazo se esgota. O modelo produz um relatório técnico consultivo, marcado como consultivo e não vinculante. A aprendizagem é aberta: nenhum exame ou certificado é condição para participar.
 
 ## 1.7 Produção e excedente
 

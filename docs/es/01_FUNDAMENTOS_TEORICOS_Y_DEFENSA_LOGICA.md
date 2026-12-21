@@ -9,15 +9,16 @@ El modelo sigue *Selected Works of Mikhail Bakunin: Technical Authority and Fede
 - *Catecismo Revolucionario*, con sus artículos sobre la comuna, la federación, la asociación productiva, la secesión y la educación.
 - *Estatismo y Anarquía*, sobre el especialista técnico, el ingeniero del Estado y la clase del mando.
 
-## 1.2 Las autoridades rechazadas
+## 1.2 Competencia legítima y autoridad rechazada
 
-El texto rechaza toda autoridad que una persona ejerce sobre otra. Nombra las formas:
+El texto no rechaza el saber de un oficio o de una profesión. El zapatero es guía legítimo para las botas, y el ingeniero para un canal o un ferrocarril. Las personas pueden consultarlos libremente dentro de su campo. Lo que el texto rechaza es que ese saber se convierta en autoridad sobre otros. El modelo, por tanto, admite la competencia y rechaza:
 
-- la autoridad que se apoya en la competencia de un oficio (el zapatero) o de una profesión (el ingeniero);
+- la competencia que se impone a personas fuera de su tarea;
 - la autoridad puramente jerárquica, el cargo que manda;
-- el Estado, y el cuerpo representativo que se pone en lugar del pueblo.
+- el Estado, y el cuerpo representativo que se pone en lugar del pueblo;
+- la clase técnica privilegiada, una jerarquía de peritos que manda sobre los demás.
 
-Cada forma es un principio del modelo (ver `src/cibersoc/charter/principles.py`).
+La competencia solo se encomienda por una asamblea que consiente por completo, para una tarea, por un plazo limitado, y puede revocarse. La asamblea conserva el derecho de crítica y de control sobre cada acto técnico. Cada forma es un principio del modelo (ver `src/cibersoc/charter/principles.py`).
 
 ## 1.3 Voto
 
@@ -33,7 +34,7 @@ La comuna es la unidad básica. Las comunas se adhieren a una federación libre 
 
 ## 1.6 Conocimiento técnico
 
-El conocimiento es una especialización que informa las decisiones y nunca gobierna. El modelo produce un informe técnico consultivo, marcado como consultivo y no vinculante. El aprendizaje es abierto: ningún examen ni certificado es condición para participar.
+El conocimiento informa las decisiones y no las gobierna. No gana mando sobre nadie. Una dirección técnica existe solo dentro de una tarea, se dirige únicamente a los participantes y termina cuando la asamblea la revoca o cuando vence el plazo. El modelo produce un informe técnico consultivo, marcado como consultivo y no vinculante. El aprendizaje es abierto: ningún examen ni certificado es condición para participar.
 
 ## 1.7 Producción y excedente
 

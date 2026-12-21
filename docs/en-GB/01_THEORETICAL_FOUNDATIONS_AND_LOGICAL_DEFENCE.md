@@ -9,15 +9,16 @@ The model follows *Selected Works of Mikhail Bakunin: Technical Authority and Fe
 - *Revolutionary Catechism*, with its articles on the commune, the federation, the productive association, secession and education.
 - *Statism and Anarchy*, on the technical specialist, the state engineer and the class of command.
 
-## 1.2 The refused authorities
+## 1.2 Legitimate competence and refused authority
 
-The text refuses every authority that a person exercises over another. It names the forms:
+The text does not refuse the knowledge of a trade or a profession. The shoemaker is a legitimate guide for boots, and the engineer for a canal or a railway. People may consult them freely within their field. What the text refuses is that such knowledge becomes authority over others. The model therefore admits competence and refuses:
 
-- authority that rests on the competence of a trade (the shoemaker) or a profession (the engineer);
+- competence that imposes itself on people outside its task;
 - purely hierarchical authority, the office that commands;
-- the state, and the representative body that stands in for the people.
+- the state, and the representative body that stands in for the people;
+- a privileged technical class, a rank of experts that holds command over others.
 
-Each form is a principle in the model (see `src/cibersoc/charter/principles.py`).
+Competence is entrusted only by an assembly that consents in full, for one task, for a limited term, and it can be recalled. The assembly keeps the right of critique and control over every technical act. Each form is a principle in the model (see `src/cibersoc/charter/principles.py`).
 
 ## 1.3 Voting
 
@@ -33,7 +34,7 @@ The commune is the basic unit. Communes adhere to a free federation and can leav
 
 ## 1.6 Technical knowledge
 
-Knowledge is a specialisation that informs decisions and never governs. The model produces a technical advisory report. It is labelled advisory and it is not binding. Learning is open: no examination or certificate is a condition for taking part.
+Knowledge informs decisions and does not govern them. It gains command over no one. A technical direction exists only inside a task, is addressed only to its participants, and ends when the assembly recalls it or the term expires. The model produces a technical advisory report, labelled advisory and not binding. Learning is open: no examination or certificate is a condition for taking part.
 
 ## 1.7 Production and surplus
 

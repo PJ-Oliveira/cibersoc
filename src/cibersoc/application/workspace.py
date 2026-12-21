@@ -23,6 +23,9 @@ from ..federation import (
     CommunalDefence,
     DefenceCommitment,
     DelegateMandate,
+    CompetenceBook,
+    CompetenceMandate,
+    TechnicalDirective,
     DelegationBook,
     FederationNetwork,
     MandateIssue,
@@ -174,6 +177,7 @@ class FederationWorkspace:
     network: FederationNetwork = field(default_factory=FederationNetwork)
     assemblies: dict[str, Assembly] = field(default_factory=dict)
     rotation: RotationRegister = field(default_factory=lambda: RotationRegister(cooldown_cycles=1))
+    competence: CompetenceBook = field(default_factory=CompetenceBook)
     delegation: DelegationBook = field(default_factory=lambda: DelegationBook(RotationRegister(1)))
     defence: CommunalDefence = field(default_factory=CommunalDefence)
     ledger: ProductiveAssociationLedger = field(
@@ -361,6 +365,52 @@ class FederationWorkspace:
             raise ConsensusError("Delegate protection is not initialised; bootstrap the workspace first.")
         return self.protection
 
+    def entrust_competence(
+        self,
+        unit_id: str,
+        expert_id: str,
+        task_id: str,
+        field_of_competence: str,
+        participant_ids: Sequence[str],
+    ) -> CompetenceMandate:
+        assembly = self.assemblies[unit_id]
+        proposal_id = f"COMPETENCE-{task_id}-C{self.cycle}"
+        text = (
+            f"Confiar a '{expert_id}' a direção técnica da tarefa '{task_id}' em '{field_of_competence}'. "
+            "Revogável pela assembleia a qualquer momento, sem cargo e sem comando sobre quem não participa "
+            "da tarefa; o direito de crítica e de controle permanece reservado à assembleia."
+        )
+        resolution = run_deliberation(
+            assembly, proposal_id, Scope.COMPETENCE, text, [_stances(sorted(assembly.member_ids))]
+        )
+        mandate = self.competence.entrust(
+            resolution, expert_id, field_of_competence, task_id, tuple(participant_ids), self.cycle
+        )
+        self.record(
+            "log.competence_entrusted",
+            expert=expert_id,
+            task=task_id,
+            participants=len(participant_ids),
+        )
+        return mandate
+
+    def direct_technical_act(
+        self, mandate_id: str, directive: str, addressed_to: Sequence[str]
+    ) -> TechnicalDirective:
+        issued = self.competence.direct(mandate_id, directive, tuple(addressed_to))
+        self.record("log.technical_directive", expert=issued.expert_id, task=issued.task_id, count=len(addressed_to))
+        return issued
+
+    def critique_competence(self, mandate_id: str, critique_text: str) -> CompetenceMandate:
+        mandate = self.competence.critique(mandate_id, critique_text)
+        self.record("log.competence_critiqued", task=mandate.task_id)
+        return mandate
+
+    def recall_competence(self, mandate_id: str, by_assembly_id: str) -> CompetenceMandate:
+        revoked = self.competence.recall(mandate_id, by_assembly_id, self.cycle)
+        self.record("log.competence_recalled", expert=revoked.expert_id, task=revoked.task_id)
+        return revoked
+
     def recall(self, mandate: DelegateMandate, by_assembly_id: str) -> DelegateMandate:
         revoked = self.delegation.recall(mandate.mandate_id, by_assembly_id, self.cycle)
         self.record("log.mandate_recalled", delegate=revoked.delegate_id, assembly=by_assembly_id)
@@ -481,11 +531,12 @@ class FederationWorkspace:
         self.learning.record(citizen_id, module, date(2026, 6, 1))
         self.record("log.learning_recorded", citizen=citizen_id, module=module)
 
-    def run_refusal_checks(self) -> None:
+    def run_refusal_checks(self, competence_mandate_id: str) -> None:
         assembly = self.assemblies["COM-CURITIBA-MATRIZ"]
         attempts: tuple[Callable[[], object], ...] = (
             lambda: assembly.count_votes(AGREEMENT_PROPOSAL_ID),
             lambda: self.network.command("FED-NACIONAL", "COM-SALVADOR-BROTAS", "adotar orçamento"),
+            lambda: self.competence.direct(competence_mandate_id, "dirigir a obra vizinha", ("CID-9999",)),
         )
         for attempt in attempts:
             try:
@@ -512,9 +563,14 @@ def run_demonstration(seed: int = 42) -> FederationWorkspace:
         ),
         objector_index=0,
     )
+    engineer = workspace.assembly_member_ids("COM-CURITIBA-MATRIZ")[0]
+    crew = tuple(citizen.citizen_id for citizen in workspace.members_of("COM-CURITIBA-MATRIZ")[:5])
+    competence = workspace.entrust_competence("COM-CURITIBA-MATRIZ", engineer, "OBRA-SANEAMENTO-01", "ENGENHARIA-CIVIL", crew)
+    workspace.direct_technical_act(competence.mandate_id, "Dimensionar a canalização antes da escavação.", crew[:3])
+    workspace.critique_competence(competence.mandate_id, "A assembleia pede prazo para consulta antes da escavação.")
     workspace.commit_defence("COM-CURITIBA-MATRIZ", "COM-CURITIBA-MATRIZ", Scope.DEFENCE)
     workspace.commit_defence("COM-CURITIBA-MATRIZ", "COM-LONDRINA-CENTRO", Scope.MUTUAL_AID)
     workspace.analyse_plan("PLANO-BASE", (25.0, 25.0, 25.0, 25.0))
     workspace.distribute_surplus("2026-06")
-    workspace.run_refusal_checks()
+    workspace.run_refusal_checks(competence.mandate_id)
     return workspace

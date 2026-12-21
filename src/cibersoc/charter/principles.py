@@ -44,9 +44,9 @@ PRINCIPLES: tuple[Principle, ...] = (
     ),
     Principle(
         principle_id="P06",
-        source="Estatismo e Anarquia: ciência como especialização social, sem poder de governo",
-        refused_failure="technical_authority",
-        implemented_by=("knowledge.consequences", "knowledge.education"),
+        source="Estatismo e Anarquia: a 'inteligência científica' como nova classe e hierarquia; o governo dos engenheiros do Estado",
+        refused_failure="technical_class",
+        implemented_by=("federation.competence", "knowledge.consequences", "knowledge.education"),
     ),
     Principle(
         principle_id="P07",

@@ -14,7 +14,7 @@ It is a software model, not a claim about how any real society behaves. It makes
 
 ## Principles
 
-Authority over another person is refused. The text treats as illegitimate any authority that rests on the competence of a shoemaker or an engineer, on a purely hierarchical office, or on the state. The model encodes twelve refused principles; each is listed in `src/cibersoc/charter/principles.py` with the module that implements it.
+Authority over another person is refused. Competence is not: the shoemaker and the engineer are legitimate guides within their field, consulted freely, but they may not impose themselves. Competence is entrusted by an assembly in full consent, for one task and a limited term, and it can be recalled, with the right of critique and control kept by the assembly. Purely hierarchical office, the state, and a privileged technical class are refused. The model encodes twelve refused principles; each is listed in `src/cibersoc/charter/principles.py` with the module that implements it.
 
 | ID | Refused | Implemented by |
 | :--- | :--- | :--- |
@@ -23,7 +23,7 @@ Authority over another person is refused. The text treats as illegitimate any au
 | P03 | Compulsory adhesion or secession | `federation.network`, `federation.agreements` |
 | P04 | Representation without mandate | `federation.mandate`, `lottery.rotation` |
 | P05 | Voting: ballots, tallies, majorities, referendums | `federation.assembly`, `federation.refusals` |
-| P06 | Technical authority | `knowledge.consequences`, `knowledge.education` |
+| P06 | Privileged technical class | `federation.competence`, `knowledge.consequences`, `knowledge.education` |
 | P07 | Standing army and police | `federation.defence` |
 | P08 | Coercive judiciary | `federation.arbitration` |
 | P09 | Executive hierarchy in production | `economy.productive_association` |

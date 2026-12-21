@@ -237,9 +237,16 @@ class TestSurplusLearningAndRefusals:
     def test_ballots_and_commands_are_recorded_as_refusals(self) -> None:
         workspace = FederationWorkspace.bootstrap()
         workspace.deliberate_agreement(REGIONAL_FEDERATION_ID, AGREEMENT_PROPOSAL_ID, "Acordo.")
-        workspace.run_refusal_checks()
+        expert = workspace.assembly_member_ids(COMMUNE_MATRIZ)[0]
+        crew = tuple(citizen.citizen_id for citizen in workspace.members_of(COMMUNE_MATRIZ)[:2])
+        competence = workspace.entrust_competence(COMMUNE_MATRIZ, expert, "OBRA-T", "ENGENHARIA-CIVIL", crew)
+        workspace.run_refusal_checks(competence.mandate_id)
         refusals = [entry for entry in workspace.log if entry.is_refusal]
-        assert {entry.message_key for entry in refusals} == {"refusal.ballot", "refusal.command"}
+        assert {entry.message_key for entry in refusals} == {
+            "refusal.ballot",
+            "refusal.command",
+            "refusal.competence_overreach",
+        }
         assert all(entry.render(LocalizationCatalog(initial_locale=SupportedLocale.PORTUGUESE)).startswith("Recusado") for entry in refusals)
 
 
