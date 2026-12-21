@@ -1,20 +1,17 @@
-# CIBERSOC — Federation by Consent, Lot and Refusal of the Vote
+# CIBERSOC — Federation by Consent, Task and Refusal of the Vote
 
-CIBERSOC is a research model of a federated organisation built on the principles of Mikhail Bakunin's texts collected in *Selected Works of Mikhail Bakunin: Technical Authority and Federalized Organization* (1866–1873), in particular *On Representative Government and Universal Suffrage*, *The Illusion of Universal Suffrage*, the *Revolutionary Catechism* and *Statism and Anarchy*.
+![CI](https://github.com/PJ-Oliveira/cibersoc/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue)
+![Coverage](https://img.shields.io/badge/coverage-100%25%20stmt%20%2B%20branch-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-It is a software model, not a claim about how any real society behaves. It makes the principles executable and testable, and it does not measure any outcome.
+CIBERSOC is a software model of a federated organisation. It follows the principles of Mikhail Bakunin as presented in *Selected Works of Mikhail Bakunin: Technical Authority and Federalized Organization* (1866–1873): free federation of communes, consent instead of the vote, delegates who are drawn by lot and revocable, and competence that is legitimate within its field but never imposes itself.
 
-## Status
+The model makes these principles executable and testable. It does not claim that a real society would behave as the model does, and it does not measure any outcome.
 
-- The CLI (`cibersoc-sim`) runs the full demonstration and prints a trilingual report.
-- The core domain (lottery, federation, charter, economy, knowledge) is implemented and type-checked.
-- The desktop window (`cibersoc-ui`) shows the same demonstration in six tabs, in en-GB, pt or es.
-- The test suite covers every module with real objects and no mocks; the 100% line and branch coverage gate passes.
-- The documentation in `docs/` is being rewritten to match this model.
+## What the model refuses
 
-## Principles
-
-Authority over another person is refused. Competence is not: the shoemaker and the engineer are legitimate guides within their field, consulted freely, but they may not impose themselves. Competence is entrusted by an assembly in full consent, for one task and a limited term, and it can be recalled, with the right of critique and control kept by the assembly. Purely hierarchical office, the state, and a privileged technical class are refused. The model encodes twelve refused principles; each is listed in `src/cibersoc/charter/principles.py` with the module that implements it.
+The text refuses every authority that one person exercises over another. The model encodes twelve refusals. Each is listed in [`src/cibersoc/charter/principles.py`](src/cibersoc/charter/principles.py) together with the modules that implement it.
 
 | ID | Refused | Implemented by |
 | :--- | :--- | :--- |
@@ -31,58 +28,97 @@ Authority over another person is refused. Competence is not: the shoemaker and t
 | P11 | Privilege of office | `economy.delegate_protection`, `lottery.rotation` |
 | P12 | Compulsory association | `federation.network` |
 
-## What replaces what
+Purely hierarchical office, the state, and the representative body that stands in for the people are refused as well. They are the subject of P01, P02 and P04.
 
-- **Autonomous communes** are the basic unit. Their assemblies decide by consent.
-- **Free federations** are adhered to voluntarily and can be left at any time. A federation can propose an agreement; it cannot command a unit.
-- **Decisions** are reached by consent. An objection returns the proposal for amendment. After the limit of rounds, the objecting members are exempt and are not coerced.
-- **Delegates** are drawn by lot among volunteers, hold a mandate of one cycle, are instructed by the mandate text, and can be recalled by the assembly that sent them. A delegate cannot be drawn again during a cooldown.
-- **Productive associations** hold their means of work in common use. Surplus is shared in equal parts per member, with the remainder carried over. A delegate's income is protected: the delegate returns to the prior income, indexed to prices, with no premium.
-- **Justice** is settled by a panel drawn by lot, admitted only with the consent of both parties. An award requires the consent of the whole panel; otherwise the case returns to the parties.
-- **Defence** is communal and made only of volunteers, with no ranks and no standing force.
-- **Learning** is open to everyone. It is never a condition for taking part.
-- **Technical reports** inform decisions. They are advisory and never binding.
+## What the model admits
+
+Competence is not refused. A shoemaker is a legitimate guide for boots, and an engineer for a canal or a railway. People may consult them freely within their field. The model admits competence on these terms:
+
+- it is entrusted by an assembly that consents in full, without exemptions;
+- it covers one task and one limited term;
+- its directives reach only the participants of that task;
+- it can be recalled by the assembly that entrusted it;
+- the assembly keeps the right of critique and control over every technical act.
+
+Within those terms, the model also provides:
+
+- **Autonomous communes** as the basic unit. Their assemblies decide by consent.
+- **Free federations** that are adhered to voluntarily and can be left at any time. A federation may propose an agreement; it cannot command a unit.
+- **Decisions by consent.** An objection returns the proposal for amendment. After the limit of rounds, the objecting members are exempt and are not coerced.
+- **Delegates drawn by lot** among volunteers, with a mandate of one cycle and a written instruction. A delegate can be recalled, and cannot be drawn again during a cooldown.
+- **Productive associations** that hold their means of work in common. Surplus is shared in equal parts per member, with the remainder carried over. A delegate's income is protected: it returns to the prior level, indexed to prices, with no premium.
+- **Justice** settled by a panel drawn by lot and admitted only with the consent of both parties. An award requires the consent of the whole panel; otherwise the case returns to the parties.
+- **Communal defence** made of volunteers, with no ranks and no standing force.
+- **Open learning**, never a condition for taking part.
+- **Technical reports** that inform decisions. They are labelled advisory and are never binding.
 
 ## Quick start
+
+Requires Python 3.12 or later and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync --all-extras --all-groups
 uv run cibersoc-sim --locale pt
 ```
 
-The `--locale` option accepts `en-GB`, `pt` or `es`.
+`--locale` accepts `en-GB`, `pt` or `es`. The command prints the full demonstration and every refusal, translated.
+
+To open the desktop window:
+
+```bash
+uv run cibersoc-ui
+```
+
+The window shows the same demonstration in six tabs: federation, agreements, mandates, association and consequences, justice and defence, and charter and log.
 
 ## Verification
 
 ```bash
-uv run pyright src/cibersoc
-uv run python -c "from pathlib import Path; from cibersoc.audit import audit_clean_code_compliance as a; print(a(Path('src/cibersoc')))"
+uv run pytest
+uv run pyright
 ```
 
-The second command checks that the source has no comments and no docstrings. The full test suite runs with `QT_QPA_PLATFORM=offscreen uv run pytest`.
+The test suite uses real objects and no mocks, and it requires 100% line and branch coverage; the run fails below that. On a machine without a display, set `QT_QPA_PLATFORM=offscreen`.
+
+Two project audits check the source and the repository:
+
+```bash
+uv run python -c "from pathlib import Path; from cibersoc.audit import audit_clean_code_compliance as a; print(a(Path('.').resolve()))"
+uv run python -c "from pathlib import Path; from cibersoc.audit import audit_project_integrity as a; print(a(Path('.').resolve()))"
+```
+
+The first confirms that the Python source has no comments and no docstrings. The second confirms that required files exist and that the manuals are present in all three locales.
 
 ## Layout
 
 ```
 src/cibersoc/
   application/   FederationWorkspace and the demonstration (no Qt)
-  charter/       the twelve refused principles
+  charter/       the twelve refusals
   economy/       productive association ledger and delegate protection
-  federation/    assemblies, mandates, network, agreements, arbitration, defence
+  federation/    assemblies, mandates, competence, network, agreements, arbitration, defence
   i18n/          localisation catalogues (en-GB, pt, es) and translator
   knowledge/     sparse matrices, advisory technical report, open learning
   lottery/       commit–reveal beacon, DRBG, Merkle proofs, quotas, draws, rotation
   audit.py       clean-code and project-integrity checks
   cli.py         command-line report
   ui/            desktop window, theme, icons, widgets
-docs/            manuals in en-GB, pt and es
+tests/           test suite (no mocks)
+docs/            manuals in en-GB, pt and es; the project page in docs/site
 ```
+
+## Documentation
+
+- [`docs/en-GB`](docs/en-GB), [`docs/pt`](docs/pt) and [`docs/es`](docs/es) hold the manuals: theoretical foundations, the interface, operation and the contributor guide.
+- [`docs/site`](docs/site) holds the project page in the same three languages.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) describes the rules for changes.
 
 ## Limits of this model
 
-- The model does not compare regimes. A comparison needs measured data, and the previous comparison was circular: its targets were fixed by hand. It has been removed.
-- Technical figures in the demonstration are illustrative inputs, not empirical estimates.
-- Refusal messages are produced by the domain in English.
+- The model does not compare regimes. A comparison needs measured data, and the earlier comparison was circular: its targets were fixed by hand. It has been removed.
+- The technical figures in the demonstration are illustrative inputs, not empirical estimates.
+- The anthology does not give a complete set of institutions. Where its texts are transitional or contradictory, the model follows the refusal of voting and of authority over others. The tension between the cover's "revocable delegates" and the transitional "elected" wording is noted in the manuals.
+- Some internal validation errors are still in English. They are for developers and do not appear in the interface.
 
 ## Licence
 
