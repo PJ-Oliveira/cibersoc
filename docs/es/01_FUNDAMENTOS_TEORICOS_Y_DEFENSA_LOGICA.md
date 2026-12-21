@@ -9,9 +9,9 @@ El modelo sigue *Selected Works of Mikhail Bakunin: Technical Authority and Fede
 - *Catecismo Revolucionario*, con sus artículos sobre la comuna, la federación, la asociación productiva, la secesión y la educación.
 - *Estatismo y Anarquía*, sobre el especialista técnico, el ingeniero del Estado y la clase del mando.
 
-## 1.2 Competencia legítima y autoridad rechazada
+## 1.2 Competencia: el derecho a ser escuchado, no a mandar
 
-El texto no rechaza el saber de un oficio o de una profesión. El zapatero es guía legítimo para las botas, y el ingeniero para un canal o un ferrocarril. Las personas pueden consultarlos libremente dentro de su campo. Lo que el texto rechaza es que ese saber se convierta en autoridad sobre otros. El modelo, por tanto, admite la competencia y rechaza:
+El texto no rechaza el saber de un oficio o de una profesión. El zapatero es escuchado sobre las botas, y el ingeniero sobre un canal o un ferrocarril. El modelo sostiene que el ingeniero de puentes tiene más derecho a ser escuchado sobre el puente que un político elegido que no tiene esa competencia. La competencia da el derecho a ser escuchado; nunca da el derecho a mandar. El modelo, por tanto, admite la competencia y rechaza:
 
 - la competencia que se impone a personas fuera de su tarea;
 - la autoridad puramente jerárquica, el cargo que manda;
@@ -19,6 +19,16 @@ El texto no rechaza el saber de un oficio o de una profesión. El zapatero es gu
 - la clase técnica privilegiada, una jerarquía de peritos que manda sobre los demás.
 
 La competencia solo se encomienda por una asamblea que consiente por completo, para una tarea, por un plazo limitado, y puede revocarse. La asamblea conserva el derecho de crítica y de control sobre cada acto técnico. Cada forma es un principio del modelo (ver `src/cibersoc/charter/principles.py`).
+
+### Citas de la antología
+
+- Catecismo Revolucionario, art. VII: "Rechazo absoluto de toda autoridad, incluso la que sacrifica la libertad por la conveniencia del Estado."
+- Sobre la organización de la anarquía: "la libre e independiente organización de todas las unidades y partes de la comunidad y su federación voluntaria de abajo hacia arriba, no por órdenes de ninguna autoridad, ni siquiera una elegida, y no por dictados de ninguna teoría científica."
+- Sobre una nueva clase de expertos: "Habrá una nueva clase, una nueva jerarquía de científicos y eruditos reales y pretendidos, y el mundo se dividirá entre una minoría que gobierna en nombre del saber y una inmensa mayoría ignorante."
+- Sobre los ingenieros del Estado: formarán "una nueva clase científica y política privilegiada".
+- Comentario del editor, no de Bakunin: él "de ningún modo equipara [la autoridad] con la organización y la autodisciplina, que, en sí mismas, consideraba muy deseables. Lo que entendía por 'autoridad', es decir, el derecho a mandar o a imponer obediencia, era considerado por él de origen fundamentalmente religioso."
+
+La frase sobre el zapatero y el ingeniero, con el derecho de crítica reservado, no está en el texto extraído. El resumen editorial de la antología dice que "contrasts the justified authority of the specialist with State tyranny". Ese resumen es editorial.
 
 ## 1.3 Voto
 
@@ -34,7 +44,7 @@ La comuna es la unidad básica. Las comunas se adhieren a una federación libre 
 
 ## 1.6 Conocimiento técnico
 
-El conocimiento informa las decisiones y no las gobierna. No gana mando sobre nadie. Una dirección técnica existe solo dentro de una tarea, se dirige únicamente a los participantes y termina cuando la asamblea la revoca o cuando vence el plazo. El modelo produce un informe técnico consultivo, marcado como consultivo y no vinculante. El aprendizaje es abierto: ningún examen ni certificado es condición para participar.
+El conocimiento informa las decisiones y no las gobierna. No gana mando sobre nadie. Un dictamen técnico existe solo dentro de una tarea, lo escuchan únicamente los participantes, no obliga a nadie, y termina cuando la asamblea lo revoca o cuando vence el plazo. El modelo produce un informe técnico consultivo, marcado como consultivo y no vinculante. El aprendizaje es abierto: ningún examen ni certificado es condición para participar.
 
 ## 1.7 Producción y excedente
 

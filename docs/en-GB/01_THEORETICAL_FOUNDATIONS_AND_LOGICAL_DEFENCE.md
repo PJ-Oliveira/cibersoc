@@ -9,9 +9,9 @@ The model follows *Selected Works of Mikhail Bakunin: Technical Authority and Fe
 - *Revolutionary Catechism*, with its articles on the commune, the federation, the productive association, secession and education.
 - *Statism and Anarchy*, on the technical specialist, the state engineer and the class of command.
 
-## 1.2 Legitimate competence and refused authority
+## 1.2 Competence: the right to be heard, not to command
 
-The text does not refuse the knowledge of a trade or a profession. The shoemaker is a legitimate guide for boots, and the engineer for a canal or a railway. People may consult them freely within their field. What the text refuses is that such knowledge becomes authority over others. The model therefore admits competence and refuses:
+The text does not refuse the knowledge of a trade or a profession. The shoemaker is heard on boots, and the engineer on a canal or a railway. The model holds that the engineer of a bridge has more right to be heard on the bridge than an elected politician who lacks that competence. Competence gives the right to be heard; it never gives the right to command. The model therefore admits competence and refuses:
 
 - competence that imposes itself on people outside its task;
 - purely hierarchical authority, the office that commands;
@@ -19,6 +19,16 @@ The text does not refuse the knowledge of a trade or a profession. The shoemaker
 - a privileged technical class, a rank of experts that holds command over others.
 
 Competence is entrusted only by an assembly that consents in full, for one task, for a limited term, and it can be recalled. The assembly keeps the right of critique and control over every technical act. Each form is a principle in the model (see `src/cibersoc/charter/principles.py`).
+
+### Quotations from the anthology
+
+- Revolutionary Catechism, art. VII: "Absolute rejection of every authority including that which sacrifices freedom for the convenience of the state."
+- On the organisation of anarchy: "the free and independent organization of all the units and parts of the community and their voluntary federation from below upward, not by the orders of any authority, even an elected one, and not by the dictates of any scientific theory."
+- On a new class of experts: "There will be a new class, a new hierarchy of real and pretended scientists and scholars, and the world will be divided into a minority ruling in the name of knowledge and an immense ignorant majority."
+- On state engineers: they "will form a new privileged scientific and political class."
+- Editor's comment, not Bakunin: he "by no means equates [authority] with organisation and self-discipline, which, in themselves, he regarded as very desirable. What he meant by 'authority', namely the right to command or to enforce obedience, was considered by him to be fundamentally of religious origin."
+
+The sentence about the shoemaker and the engineer, with the reserved right of critique, is not in the extracted text. The anthology's own summary says it "contrasts the justified authority of the specialist with State tyranny". That summary is editorial.
 
 ## 1.3 Voting
 
@@ -34,7 +44,7 @@ The commune is the basic unit. Communes adhere to a free federation and can leav
 
 ## 1.6 Technical knowledge
 
-Knowledge informs decisions and does not govern them. It gains command over no one. A technical direction exists only inside a task, is addressed only to its participants, and ends when the assembly recalls it or the term expires. The model produces a technical advisory report, labelled advisory and not binding. Learning is open: no examination or certificate is a condition for taking part.
+Knowledge informs decisions and does not govern them. It gains command over no one. A technical opinion exists only inside a task, is heard only by its participants, binds no one, and ends when the assembly recalls it or the term expires. The model produces a technical advisory report, labelled advisory and not binding. Learning is open: no examination or certificate is a condition for taking part.
 
 ## 1.7 Production and surplus
 

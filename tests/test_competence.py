@@ -86,41 +86,41 @@ class TestEntrust:
         with pytest.raises(ConsensusError, match="must name the participants"):
             CompetenceBook().entrust(adopted("P-1"), "M1", "ENG", "OBRA-A", (), cycle=1)
 
-    def test_a_task_has_only_one_active_direction(self) -> None:
+    def test_a_task_has_only_one_active_opinion(self) -> None:
         book, _ = book_with_mandate()
-        with pytest.raises(ConsensusError, match="already has an active technical direction"):
+        with pytest.raises(ConsensusError, match="already has an active technical opinion"):
             book.entrust(adopted("P-2"), "M1", "ENG", "OBRA-A", CREW, cycle=4)
 
-    def test_a_finished_task_may_be_directed_again(self) -> None:
+    def test_a_finished_task_may_receive_a_new_opinion(self) -> None:
         book, _ = book_with_mandate(term=1)
         book.complete_due(cycle=6)
         mandate = book.entrust(adopted("P-2"), "M1", "ENG", "OBRA-A", CREW, cycle=7)
         assert mandate.status is CompetenceStatus.ACTIVE
 
 
-class TestDirect:
-    def test_directive_addressed_to_participants_is_issued(self) -> None:
+class TestGiveOpinion:
+    def test_opinion_addressed_to_participants_is_issued(self) -> None:
         book, mandate_id = book_with_mandate()
-        issued = book.direct(mandate_id, "Dimensionar a canalização.", ("M2",))
+        issued = book.give_opinion(mandate_id, "Dimensionar a canalização.", ("M2",))
         assert (issued.expert_id, issued.task_id, issued.addressed_to) == ("M1", "OBRA-A", ("M2",))
 
-    def test_directive_to_a_non_participant_is_refused(self) -> None:
+    def test_opinion_to_a_non_participant_is_refused(self) -> None:
         book, mandate_id = book_with_mandate()
         with pytest.raises(AuthorityRefusedError) as refusal:
-            book.direct(mandate_id, "Dirigir a obra vizinha.", ("M2", "ESTRANHO"))
+            book.give_opinion(mandate_id, "Opinar sobre a obra vizinha.", ("M2", "ESTRANHO"))
         assert refusal.value.message_key == "refusal.competence_overreach"
         assert refusal.value.parameters == {"expert": "M1", "task": "OBRA-A", "outside": "ESTRANHO"}
 
     def test_unknown_mandate_is_refused(self) -> None:
         book, _ = book_with_mandate()
         with pytest.raises(ConsensusError, match="Unknown competence mandate"):
-            book.direct("NAO-EXISTE", "x", ("M2",))
+            book.give_opinion("NAO-EXISTE", "x", ("M2",))
 
     def test_inactive_mandate_is_refused(self) -> None:
         book, mandate_id = book_with_mandate()
         book.recall(mandate_id, "ASM-C", cycle=5)
         with pytest.raises(ConsensusError, match="no longer active"):
-            book.direct(mandate_id, "x", ("M2",))
+            book.give_opinion(mandate_id, "x", ("M2",))
 
 
 class TestCritiqueRecallComplete:
@@ -166,13 +166,13 @@ class TestWorkspaceCompetence:
         assert mandate.status is CompetenceStatus.ACTIVE
         assert workspace.log[-1].message_key == "log.competence_entrusted"
 
-    def test_directive_critique_and_recall_are_logged(self) -> None:
+    def test_opinion_critique_and_recall_are_logged(self) -> None:
         workspace = FederationWorkspace.bootstrap()
         expert = workspace.assembly_member_ids(COMMUNE_MATRIZ_ID)[0]
         crew = tuple(c.citizen_id for c in workspace.members_of(COMMUNE_MATRIZ_ID)[:2])
         mandate = workspace.entrust_competence(COMMUNE_MATRIZ_ID, expert, "OBRA-W", "ENGENHARIA", crew)
-        workspace.direct_technical_act(mandate.mandate_id, "Dimensionar.", crew[:1])
-        assert workspace.log[-1].message_key == "log.technical_directive"
+        workspace.give_technical_opinion(mandate.mandate_id, "Dimensionar.", crew[:1])
+        assert workspace.log[-1].message_key == "log.technical_opinion"
         workspace.critique_competence(mandate.mandate_id, "Consultar antes.")
         assert workspace.log[-1].message_key == "log.competence_critiqued"
         granting = workspace.assemblies[COMMUNE_MATRIZ_ID].assembly_id
@@ -186,6 +186,6 @@ class TestWorkspaceCompetence:
         crew = tuple(c.citizen_id for c in workspace.members_of(COMMUNE_MATRIZ_ID)[:2])
         mandate = workspace.entrust_competence(COMMUNE_MATRIZ_ID, expert, "OBRA-W", "ENGENHARIA", crew)
         with pytest.raises(AuthorityRefusedError):
-            workspace.direct_technical_act(mandate.mandate_id, "Dirigir.", ("CID-9999",))
+            workspace.give_technical_opinion(mandate.mandate_id, "Opinar.", ("CID-9999",))
         with pytest.raises(ConsensusError, match="Only the assembly"):
             workspace.recall_competence(mandate.mandate_id, "COM-LONDRINA-CENTRO")

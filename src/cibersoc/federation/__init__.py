@@ -3,7 +3,7 @@ from __future__ import annotations
 from .agreements import agreement_status, base_units_under, propose_agreement
 from .arbitration import ArbitralAward, ArbitrationCase, ArbitrationPanel, PanelConvening
 from .assembly import Assembly, Proposal, Resolution, ResolutionState, Scope, Stance
-from .competence import CompetenceBook, CompetenceMandate, CompetenceStatus, TechnicalDirective
+from .competence import CompetenceBook, CompetenceMandate, CompetenceStatus, TechnicalOpinion
 from .defence import CommunalDefence, DefenceCommitment
 from .mandate import DelegateMandate, DelegationBook, MandateIssue, MandateStatus
 from .network import AutonomousUnit, FreeFederation, FederationNetwork, UnitKind
@@ -20,7 +20,7 @@ __all__ = [
     "CompetenceBook",
     "CompetenceMandate",
     "CompetenceStatus",
-    "TechnicalDirective",
+    "TechnicalOpinion",
     "ConsensusError",
     "DefenceCommitment",
     "DelegateMandate",

@@ -9,9 +9,9 @@ O modelo segue *Selected Works of Mikhail Bakunin: Technical Authority and Feder
 - *Catecismo Revolucionário*, com os artigos sobre a comuna, a federação, a associação produtiva, a secessão e a educação.
 - *Estatismo e Anarquia*, sobre o especialista técnico, o engenheiro do Estado e a classe do comando.
 
-## 1.2 Competência legítima e autoridade recusada
+## 1.2 Competência: o direito de ser ouvido, não de comandar
 
-O texto não recusa o saber de um ofício ou de uma profissão. O sapateiro é guia legítimo para as botas, e o engenheiro para um canal ou uma estrada de ferro. As pessoas podem consultá-los livremente dentro de seu campo. O que o texto recusa é que esse saber se torne autoridade sobre outros. O modelo, portanto, admite a competência e recusa:
+O texto não recusa o saber de um ofício ou de uma profissão. O sapateiro é ouvido sobre as botas, e o engenheiro sobre um canal ou uma estrada de ferro. O modelo entende que o engenheiro de pontes tem mais direito a ser ouvido sobre a ponte do que um político eleito que não tem essa competência. A competência dá o direito de ser ouvido; nunca dá o direito de comandar. O modelo, portanto, admite a competência e recusa:
 
 - a competência que se impõe a pessoas fora de sua tarefa;
 - a autoridade puramente hierárquica, o cargo que comanda;
@@ -19,6 +19,16 @@ O texto não recusa o saber de um ofício ou de uma profissão. O sapateiro é g
 - a classe técnica privilegiada, uma hierarquia de peritos que comanda os demais.
 
 A competência só é confiada por uma assembleia que consente por completo, para uma tarefa, por prazo limitado, e pode ser revogada. A assembleia conserva o direito de crítica e de controle sobre cada ato técnico. Cada forma é um princípio do modelo (ver `src/cibersoc/charter/principles.py`).
+
+### Citações da antologia
+
+- Catecismo Revolucionário, art. VII: "Rejeição absoluta de toda autoridade, inclusive a que sacrifica a liberdade pela conveniência do Estado."
+- Sobre a organização da anarquia: "a livre e independente organização de todas as unidades e partes da comunidade e sua federação voluntária de baixo para cima, não por ordens de nenhuma autoridade, mesmo uma eleita, e não por ditames de nenhuma teoria científica."
+- Sobre uma nova classe de peritos: "Haverá uma nova classe, uma nova hierarquia de cientistas e eruditos reais e pretensos, e o mundo se dividirá entre uma minoria que governa em nome do saber e uma imensa maioria ignorante."
+- Sobre os engenheiros do Estado: formarão "uma nova classe científica e política privilegiada".
+- Comentário do editor, não de Bakunin: ele "de modo algum equipara [a autoridade] à organização e à autodisciplina, que, em si mesmas, considerava muito desejáveis. O que ele entendia por 'autoridade', isto é, o direito de comandar ou de impor obediência, era considerado por ele de origem fundamentalmente religiosa."
+
+A frase sobre o sapateiro e o engenheiro, com o direito de crítica reservado, não está no texto extraído. O resumo editorial da antologia diz que ela "contrasts the justified authority of the specialist with State tyranny". Esse resumo é editorial.
 
 ## 1.3 Voto
 
@@ -34,7 +44,7 @@ A comuna é a unidade básica. As comunas aderem a uma federação livre e podem
 
 ## 1.6 Conhecimento técnico
 
-O conhecimento informa as decisões e não as governa. Ele não ganha comando sobre ninguém. Uma direção técnica existe apenas dentro de uma tarefa, é dirigida somente aos participantes e termina quando a assembleia a revoga ou quando o prazo se esgota. O modelo produz um relatório técnico consultivo, marcado como consultivo e não vinculante. A aprendizagem é aberta: nenhum exame ou certificado é condição para participar.
+O conhecimento informa as decisões e não as governa. Ele não ganha comando sobre ninguém. Um parecer técnico existe apenas dentro de uma tarefa, é ouvido somente pelos participantes, não obriga ninguém, e termina quando a assembleia o revoga ou quando o prazo se esgota. O modelo produz um relatório técnico consultivo, marcado como consultivo e não vinculante. A aprendizagem é aberta: nenhum exame ou certificado é condição para participar.
 
 ## 1.7 Produção e excedente
 
