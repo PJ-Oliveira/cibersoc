@@ -2,7 +2,7 @@ name: Deploy project page to GitHub Pages
 
 on:
   push:
-    branches: [ claude/affectionate-euler-tmrwg9 ]
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
