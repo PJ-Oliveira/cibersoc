@@ -115,7 +115,7 @@ docs/            manuals in en-GB, pt and es; the project page in docs/site
 
 ## Limits of this model
 
-- The model does not compare regimes. A comparison needs measured data, and the earlier comparison was circular: its targets were fixed by hand. It has been removed.
+- The model does not compare regimes and does not predict outcomes.
 - The technical figures in the demonstration are illustrative inputs, not empirical estimates.
 - The anthology does not give a complete set of institutions. Where its texts are transitional or contradictory, the model follows the refusal of voting and of authority over others. The tension between the cover's "revocable delegates" and the transitional "elected" wording is noted in the manuals.
 - Some internal validation errors are still in English. They are for developers and do not appear in the interface.

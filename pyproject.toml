@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cibersoc"
 version = "2.1.0"
-description = "CIBERSOC — Computational Mechanism Design, Cryptographic Sortition & Sparse Input-Output Governance Simulator"
+description = "CIBERSOC — Federation by consent, task and refusal of the vote"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.12"
