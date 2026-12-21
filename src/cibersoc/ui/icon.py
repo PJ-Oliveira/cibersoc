@@ -414,12 +414,9 @@ def export_fullhd_wallpaper(
     )
     target_dir.mkdir(parents=True, exist_ok=True)
     loc_key = resolve_fullhd_locale(locale)
-    fullhd_path = target_dir / "cibersoc_freedom_wings_fullhd.png"
+    fullhd_path = target_dir / f"cibersoc_freedom_wings_fullhd_{loc_key.replace('-', '_')}.png"
     image = render_freedom_wings_fullhd_image(1920, 1080, application=application, locale=loc_key)
     image.save(str(fullhd_path))
-    target_dir.joinpath(
-        f"cibersoc_freedom_wings_fullhd_{loc_key.replace('-', '_')}.png"
-    ).write_bytes(fullhd_path.read_bytes())
     return fullhd_path
 
 
@@ -448,7 +445,6 @@ def export_emblem_assets(destination_directory: Path | None = None) -> tuple[Pat
     export_fullhd_wallpaper(images_dir, locale="pt")
     export_fullhd_wallpaper(images_dir, locale="en-GB")
     export_fullhd_wallpaper(images_dir, locale="es")
-    export_fullhd_wallpaper(images_dir, locale="pt")
     return png_path, svg_path
 
 

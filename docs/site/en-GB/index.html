@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CIBERSOC — a model of federated, consent-based organisation</title>
+<style>
+body { font-family: Georgia, serif; background: #16110E; color: #F4EAD8; margin: 0; line-height: 1.6; }
+main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { font-size: 1.9rem; color: #C89B6D; margin-bottom: 0.2rem; }
+h2 { font-size: 1.25rem; color: #DFB589; margin-top: 2.2rem; }
+nav a { color: #C89B6D; margin-right: 1rem; }
+code { background: #241C17; padding: 0.1rem 0.35rem; border-radius: 4px; }
+pre { background: #241C17; padding: 0.9rem; border-radius: 6px; overflow-x: auto; }
+li { margin-bottom: 0.4rem; }
+.note { border-left: 3px solid #C26653; padding-left: 0.9rem; color: #D7C5B0; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../index.html">Languages</a><a href="../pt/index.html">Português</a><a href="../es/index.html">Español</a></nav>
+
+<h1>CIBERSOC</h1>
+<p><em>A model of federated, consent-based organisation.</em></p>
+
+<h2>What it is</h2>
+<p>CIBERSOC is a software model of a society organised without authority of one person over another, without voting, and without a state. It turns a set of principles into code that can be run and tested. Its base is the Revolutionary Catechism and the letters collected in <em>Selected Works of Mikhail Bakunin: Technical Authority and Federalized Organization</em>.</p>
+
+<h2>Principles it refuses</h2>
+<ul>
+<li>Authority of some people over others, and top-down command.</li>
+<li>Compulsory adhesion to a unit or a federation, and compulsory association.</li>
+<li>Voting: no ballots, tallies, majorities or referendums.</li>
+<li>Representation without mandate, and privilege of office.</li>
+<li>Privileged technical class: no knowledge grants rank or permanent command; competence is entrusted to one task and can be recalled.</li>
+<li>Standing armies, police, a coercive judiciary, and executive hierarchy in production.</li>
+</ul>
+
+<h2>How it works</h2>
+<ul>
+<li><strong>Assemblies decide by consent.</strong> Each member may consent, reserve a position, stand aside or object. An objection returns the proposal for amendment; no vote is taken.</li>
+<li><strong>Delegates are drawn by lot.</strong> They are instructed by the assembly that sends them, bound by its instructions, revocable by it, and serve for a limited term.</li>
+<li><strong>Federations propose and do not command.</strong> A unit may leave at any time, and a federation cannot direct the assembly of one of its members.</li>
+<li><strong>Production is held in common.</strong> The productive association pays base wages, and the surplus is shared in equal full shares per member-day, with the remainder carried forward.</li>
+<li><strong>Delegates do not lose income.</strong> A delegate of the productive association is compensated at their prior income, indexed to prices, with no premium.</li>
+<li><strong>Disputes are settled by consent.</strong> Parties must consent before arbitration begins, and the panel is drawn by lot.</li>
+<li><strong>Defence is by volunteers.</strong> No one is compelled to defend, and mutual aid between units is agreed by consent.</li>
+<li><strong>Analysis is advisory.</strong> The consequence report of a production plan informs the assemblies and commands nothing.</li>
+</ul>
+
+<h2>What it is not</h2>
+<p class="note">CIBERSOC does not predict how any real society would behave, and it does not measure outcomes. Its figures come from fixed example data, and its results show that the rules are consistent with each other, not that they work in practice. The source text also contains tension, for example between “delegates” and “elected”; the documentation states this openly.</p>
+
+<h2>Try it</h2>
+<pre>uv sync
+uv run cibersoc-ui
+uv run cibersoc-sim --locale en-GB
+QT_QPA_PLATFORM=offscreen uv run pytest

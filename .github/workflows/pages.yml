@@ -1,8 +1,8 @@
-name: Deploy Web Lab to GitHub Pages
+name: Deploy project page to GitHub Pages
 
 on:
   push:
-    branches: [ main ]
+    branches: [ claude/affectionate-euler-tmrwg9 ]
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: Build & Deploy CIBERSOC GitHub Pages
+    name: Build and deploy the CIBERSOC project page
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -27,16 +27,13 @@ jobs:
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Stage static site bundle
         run: |
-          mkdir -p _site/demo
-          cp docs/demo/index.html _site/index.html
-          cp docs/demo/index.html _site/demo/index.html
-          cp -R assets _site/assets
-          cp -R docs/en-GB _site/en-GB
-          cp -R docs/pt _site/pt
-          cp -R docs/es _site/es
+          mkdir -p _site
+          cp -R docs/site/. _site/
           printf "static\n" > _site/.nojekyll
 
       - name: Upload Pages artifact
