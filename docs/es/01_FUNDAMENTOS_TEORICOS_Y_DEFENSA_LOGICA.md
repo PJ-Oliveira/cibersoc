@@ -20,6 +20,16 @@ El texto no rechaza el saber de un oficio o de una profesión. El zapatero es gu
 
 La competencia solo se encomienda por una asamblea que consiente por completo, para una tarea, por un plazo limitado, y puede revocarse. La asamblea conserva el derecho de crítica y de control sobre cada acto técnico. Cada forma es un principio del modelo (ver `src/cibersoc/charter/principles.py`).
 
+### Citas de la antología
+
+- Catecismo Revolucionario, art. VII: "Rechazo absoluto de toda autoridad, incluso la que sacrifica la libertad por la conveniencia del Estado."
+- Sobre la organización de la anarquía: "la libre e independiente organización de todas las unidades y partes de la comunidad y su federación voluntaria de abajo hacia arriba, no por órdenes de ninguna autoridad, ni siquiera una elegida, y no por dictados de ninguna teoría científica."
+- Sobre una nueva clase de expertos: "Habrá una nueva clase, una nueva jerarquía de científicos y eruditos reales y pretendidos, y el mundo se dividirá entre una minoría que gobierna en nombre del saber y una inmensa mayoría ignorante."
+- Sobre los ingenieros del Estado: formarán "una nueva clase científica y política privilegiada".
+- Comentario del editor, no de Bakunin: él "de ningún modo equipara [la autoridad] con la organización y la autodisciplina, que, en sí mismas, consideraba muy deseables. Lo que entendía por 'autoridad', es decir, el derecho a mandar o a imponer obediencia, era considerado por él de origen fundamentalmente religioso."
+
+La frase sobre el zapatero y el ingeniero, con el derecho de crítica reservado, no está en el texto extraído. El resumen editorial de la antología dice que "contrasts the justified authority of the specialist with State tyranny". Ese resumen es editorial.
+
 ## 1.3 Voto
 
 El modelo rechaza el voto. Los textos tratan el sufragio universal como una ilusión: la papeleta transfiere la voluntad de quien vota a un cuerpo que luego manda. El modelo no mantiene papeletas, recuento ni mayoría. Una decisión existe cuando los miembros de una asamblea consienten. Una objeción devuelve la propuesta para enmienda, y tras el límite de rondas los objetores quedan eximidos. No quedan vencidos.

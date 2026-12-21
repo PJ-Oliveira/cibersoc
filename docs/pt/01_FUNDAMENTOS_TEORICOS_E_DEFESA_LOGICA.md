@@ -20,6 +20,16 @@ O texto não recusa o saber de um ofício ou de uma profissão. O sapateiro é g
 
 A competência só é confiada por uma assembleia que consente por completo, para uma tarefa, por prazo limitado, e pode ser revogada. A assembleia conserva o direito de crítica e de controle sobre cada ato técnico. Cada forma é um princípio do modelo (ver `src/cibersoc/charter/principles.py`).
 
+### Citações da antologia
+
+- Catecismo Revolucionário, art. VII: "Rejeição absoluta de toda autoridade, inclusive a que sacrifica a liberdade pela conveniência do Estado."
+- Sobre a organização da anarquia: "a livre e independente organização de todas as unidades e partes da comunidade e sua federação voluntária de baixo para cima, não por ordens de nenhuma autoridade, mesmo uma eleita, e não por ditames de nenhuma teoria científica."
+- Sobre uma nova classe de peritos: "Haverá uma nova classe, uma nova hierarquia de cientistas e eruditos reais e pretensos, e o mundo se dividirá entre uma minoria que governa em nome do saber e uma imensa maioria ignorante."
+- Sobre os engenheiros do Estado: formarão "uma nova classe científica e política privilegiada".
+- Comentário do editor, não de Bakunin: ele "de modo algum equipara [a autoridade] à organização e à autodisciplina, que, em si mesmas, considerava muito desejáveis. O que ele entendia por 'autoridade', isto é, o direito de comandar ou de impor obediência, era considerado por ele de origem fundamentalmente religiosa."
+
+A frase sobre o sapateiro e o engenheiro, com o direito de crítica reservado, não está no texto extraído. O resumo editorial da antologia diz que ela "contrasts the justified authority of the specialist with State tyranny". Esse resumo é editorial.
+
 ## 1.3 Voto
 
 O modelo recusa o voto. Os textos tratam o sufrágio universal como ilusão: a cédula transfere a vontade de quem vota para um corpo que depois comanda. O modelo não mantém cédula, apuração nem maioria. Uma decisão existe quando os membros de uma assembleia consentem. Uma objeção devolve a proposta para emenda, e, após o limite de rodadas, os objetores ficam isentos. Não são vencidos.

@@ -20,6 +20,16 @@ The text does not refuse the knowledge of a trade or a profession. The shoemaker
 
 Competence is entrusted only by an assembly that consents in full, for one task, for a limited term, and it can be recalled. The assembly keeps the right of critique and control over every technical act. Each form is a principle in the model (see `src/cibersoc/charter/principles.py`).
 
+### Quotations from the anthology
+
+- Revolutionary Catechism, art. VII: "Absolute rejection of every authority including that which sacrifices freedom for the convenience of the state."
+- On the organisation of anarchy: "the free and independent organization of all the units and parts of the community and their voluntary federation from below upward, not by the orders of any authority, even an elected one, and not by the dictates of any scientific theory."
+- On a new class of experts: "There will be a new class, a new hierarchy of real and pretended scientists and scholars, and the world will be divided into a minority ruling in the name of knowledge and an immense ignorant majority."
+- On state engineers: they "will form a new privileged scientific and political class."
+- Editor's comment, not Bakunin: he "by no means equates [authority] with organisation and self-discipline, which, in themselves, he regarded as very desirable. What he meant by 'authority', namely the right to command or to enforce obedience, was considered by him to be fundamentally of religious origin."
+
+The sentence about the shoemaker and the engineer, with the reserved right of critique, is not in the extracted text. The anthology's own summary says it "contrasts the justified authority of the specialist with State tyranny". That summary is editorial.
+
 ## 1.3 Voting
 
 The model refuses the vote. The texts treat universal suffrage as an illusion: a ballot transfers the will of the voter to a body that then commands. The model keeps no ballot, no tally and no majority. A decision is reached when the members of an assembly consent. An objection returns the proposal for amendment, and after the limit of rounds the objectors are exempt. They are not overruled.
